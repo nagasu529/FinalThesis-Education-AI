@@ -91,7 +91,7 @@ FullThesisResearch/
 | หมวด | แฟ้มข้อมูลปัจจุบัน (Active Files) | รุ่น | สถานะ |
 |---|---|---|---|
 | **Index** | `doc/README.md` | v1.0 | แผนผังและดัชนีภาพรวม |
-| **Project Control** | `doc/00_project_control/00_STATUS_GAPS_AND_DECISIONS_v0.4.md`<br>`doc/00_project_control/REORGANIZATION_REPORT.md` | v0.4<br>v1.0 | สถานะโครงการและช่องว่างที่ต้องเติม<br>รายงานการจัดระเบียบแฟ้มข้อมูล |
+| **Project Control** | `doc/00_project_control/00_STATUS_GAPS_AND_DECISIONS_v0.4.md`<br>`doc/00_project_control/REORGANIZATION_REPORT.md`<br>`doc/00_project_control/TASK_1_BOOTSTRAP_LOG.md`<br>`doc/00_project_control/TASK_2_DOMAIN_PROMPTS_LOG.md` | v0.4<br>v1.0<br>v1.0<br>v1.0 | สถานะโครงการและช่องว่างที่ต้องเติม<br>รายงานการจัดระเบียบแฟ้มข้อมูล<br>บันทึกผลการสร้าง Safe Bootstrap (Task 1)<br>บันทึกผลการสร้าง Domain Contracts & Prompts (Task 2) |
 | **Authority** | `doc/01_authority/AI_Persona_Classroom_Research_MASTER_BASELINE_v1.0.md`<br>`doc/01_authority/04_RESEARCH_DESIGN_LOCK_v1.3.md` | v1.0<br>v1.3 | **Locked Baseline (ห้ามแก้)**<br>**Locked Design รายละเอียดปฏิบัติการ** |
 | **Chapters** | `doc/02_chapters/01_CHAPTER_1_DRAFT_v0.2.md`<br>`doc/02_chapters/02_CHAPTER_2_DRAFT_v0.2.md`<br>`doc/02_chapters/03_CHAPTER_3_DRAFT_v0.3.md`<br>`doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_DRAFT_v0.3.docx`<br>`doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_PREVIEW_v0.3.pdf` | v0.2<br>v0.2<br>v0.3<br>v0.3<br>v0.3 | บทที่ 1 ร่างสาระพร้อมบริบท มคอ.3<br>บทที่ 2 วรรณกรรมและกรอบแนวคิด<br>บทที่ 3 แผนการวิจัย (อนาคตกาล)<br>ฉบับรวมบทที่ 1–3 สำหรับส่งตรวจ (DOCX)<br>ฉบับรวมบทที่ 1–3 สำหรับตรวจรูปเล่ม (PDF) |
 | **Instruments** | `doc/03_instruments/05_INSTRUMENT_BLUEPRINT_AND_CALCULATION_TEMPLATES_v0.3.md`<br>`doc/03_instruments/06_EXPERT_VALIDATION_PROTOCOL_AND_FORMS_v0.1.md`<br>`doc/03_instruments/EXPERT_VALIDATION_PACKAGE_v0.1.docx`<br>`doc/03_instruments/EXPERT_VALIDATION_PACKAGE_PREVIEW_v0.1.pdf` | v0.3<br>v0.1<br>v0.1<br>v0.1 | พิมพ์เขียวเครื่องมือและแม่แบบสูตร<br>ระเบียบวิธีและฟอร์มผู้ทรงคุณวุฒิ<br>ชุดเอกสารส่งผู้ทรงคุณวุฒิ (DOCX)<br>ตัวอย่างชุดส่งผู้ทรงคุณวุฒิ (PDF) |
@@ -125,7 +125,7 @@ $$\text{Draft} \longrightarrow \text{Review} \longrightarrow \text{Refine} \long
 
 ## 8. เกตและข้อกำหนดการพัฒนาระบบ AI Agent (AI-Agent Gates)
 
-- **สถานะปัจจุบัน:** รอบปัจจุบันมีขอบเขตเฉพาะการจัดระเบียบเอกสารและเตรียม Router เท่านั้น **ห้ามเริ่มทำ Milestone M1/M2 หรือเขียนโค้ด `ai_persona_agent` ในรอบนี้**
+- **สถานะปัจจุบัน:** ผ่าน Gate A (อนุมัติสถาปัตยกรรมและแผนพัฒนา) ดำเนินการ Task 1 (Safe Bootstrap) และ Task 2 (Domain Contracts & Versioned Prompts) สำเร็จแล้วในระดับ Offline Core; ยังคงอยู่ภายใต้ Gate B (ห้ามใช้ Live API โดยไม่ผ่าน Benchmark) และ Gate C (ห้ามใช้ในชั้นเรียนก่อนผ่านจริยธรรม)
 - **สถาปัตยกรรมระบบเป้าหมาย (แนวทาง C):** พัฒนาด้วย Python 3.12, FastAPI, OpenAI Agents SDK for Python และ Responses API
 - **โมเดลที่กำหนด:** ใช้งานหลักด้วย `gpt-6.1-sol` (reasoning effort: `medium`) โดยใช้ `gpt-6-astra` เฉพาะการทดสอบ Benchmark 9 สถานการณ์ก่อนล็อกโมเดล
 - **3 Human Approval Gates:**
@@ -165,3 +165,4 @@ $$\text{Draft} \longrightarrow \text{Review} \longrightarrow \text{Refine} \long
 - **25 ตุลาคม 2569 (Design Lock v1.3 & Instruments v0.3):** เพิ่มข้อกำหนดการตรวจเครื่องมือ 3 แบบ 4 ขั้นตอน, เกณฑ์การผ่าน, และแบบฟอร์มประเมินพฤติกรรม AI Persona 9 สถานการณ์
 - **25 ตุลาคม 2569 (Agent System Design v0.1 & Implementation Plan v0.1):** กำหนดสถาปัตยกรรมระบบเว็บแอปและ Agent Core ผ่าน OpenAI Agents SDK (`gpt-6.1-sol` medium) พร้อมแผนการส่งมอบ 9 Tasks
 - **25 ตุลาคม 2569 (Doc Reorganization & Canonical Router v1.0):** จัดโครงสร้างไดเรกทอรี `doc/` ออกเป็น 7 หมวดหมู่หลักและคลังเก็บประวัติ `90_archive/`, ปรับปรุงลิงก์เส้นทางเอกสารให้ถูกต้องสมบูรณ์, คงความสมบูรณ์ของค่าแฮช SHA-256 ของไฟล์ล็อกและไฟล์ต้นฉบับทั้งหมด, และกำหนดให้ `agent.md` เป็น Canonical Entry Router หลักของโครงการ
+- **25 ตุลาคม 2569 (Task 1 & Task 2 Implementation):** ทำการ Bootstrap โครงสร้างความปลอดภัย `ai_persona_agent` (Task 1) และสร้าง Domain Contracts, Versioned Prompts v1.0 พร้อมระบบ Cryptographic SHA-256 Hashing (Task 2) ตามระเบียบวิธีวิจัยแบบ TDD (ผ่านการทดสอบ 17 รายการ, ไม่มี Secret รั่วไหล, คงค่า SHA-256 ของ Locked Baseline v1.0 เหมือนเดิม 100%)

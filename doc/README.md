@@ -24,6 +24,8 @@
 ### 00_project_control (การควบคุมและติดตามสถานะ)
 - [`00_STATUS_GAPS_AND_DECISIONS_v0.4.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/00_project_control/00_STATUS_GAPS_AND_DECISIONS_v0.4.md): สถานะโครงการล่าสุด ช่องว่างที่ต้องรอการยืนยันหน้างาน และการควบคุมความเสี่ยง
 - [`REORGANIZATION_REPORT.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/00_project_control/REORGANIZATION_REPORT.md): รายงานสรุปการจัดระเบียบโครงสร้างเอกสาร การตรวจสอบค่าแฮช SHA-256 และการคงสภาพไฟล์
+- [`TASK_1_BOOTSTRAP_LOG.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/00_project_control/TASK_1_BOOTSTRAP_LOG.md): บันทึกผลการสร้าง Safe Bootstrap, Local Version Control, และการล็อก Dependency
+- [`TASK_2_DOMAIN_PROMPTS_LOG.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/00_project_control/TASK_2_DOMAIN_PROMPTS_LOG.md): บันทึกผลการสร้าง Domain Contracts, Versioned Prompts v1.0, และค่า Checksum ราย Persona
 
 ### 01_authority (ระเบียบวิธีวิจัยและเกณฑ์ที่ล็อกแล้ว)
 - [`AI_Persona_Classroom_Research_MASTER_BASELINE_v1.0.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/01_authority/AI_Persona_Classroom_Research_MASTER_BASELINE_v1.0.md): กรอบวิจัยแม่บทที่ล็อกไว้สมบูรณ์ (SHA-256: `3aea1edf...`)
