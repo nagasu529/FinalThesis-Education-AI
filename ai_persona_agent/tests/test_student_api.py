@@ -124,3 +124,50 @@ def test_student_chat_rejects_closed_session(client):
     chat_res = client.post("/api/chat", json={"session_id": session_id, "message": "ยังคุยได้ไหมครับ"})
     assert chat_res.status_code == 400
     assert "closed" in chat_res.json()["detail"].lower()
+
+
+def test_student_manual_persona_selection_and_distinct_replies(client):
+    """Verifies that selecting technician and troubleshooting_coach produces expected personas and styles."""
+    # 1. Select technician explicitly
+    res_tech = client.post(
+        "/api/session/start",
+        json={
+            "student_pseudonym": "STD_TECH",
+            "case_id": "no_display_ram",
+            "activity_mode": "learning",
+            "target_persona": "technician",
+        },
+    )
+    assert res_tech.status_code == 200
+    assert res_tech.json()["assigned_persona"] == "technician"
+    sess_tech = res_tech.json()["session_id"]
+
+    chat_tech = client.post(
+        "/api/chat",
+        json={"session_id": sess_tech, "message": "ควรตรวจเช็คอย่างไรต่อดีครับ"},
+    )
+    assert chat_tech.status_code == 200
+    assert "ช่างเทคนิค" in chat_tech.json()["visible_reply"]
+
+    # 2. Select troubleshooting coach explicitly
+    res_coach = client.post(
+        "/api/session/start",
+        json={
+            "student_pseudonym": "STD_COACH",
+            "case_id": "dhcp_ip",
+            "activity_mode": "learning",
+            "target_persona": "troubleshooting_coach",
+        },
+    )
+    assert res_coach.status_code == 200
+    assert res_coach.json()["assigned_persona"] == "troubleshooting_coach"
+    sess_coach = res_coach.json()["session_id"]
+
+    chat_coach = client.post(
+        "/api/chat",
+        json={"session_id": sess_coach, "message": "ได้ IP 169.254 ครับ ทำไมเน็ตใช้ไม่ได้"},
+    )
+    assert chat_coach.status_code == 200
+    assert "สมมติฐาน" in chat_coach.json()["visible_reply"]
+
+

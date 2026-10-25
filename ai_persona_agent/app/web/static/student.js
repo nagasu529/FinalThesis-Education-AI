@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const startSessionBtn = document.getElementById('start-session-btn');
   const pseudonymInput = document.getElementById('pseudonym-input');
   const caseSelect = document.getElementById('case-select');
+  const personaSelect = document.getElementById('persona-select');
   const resetSessionBtn = document.getElementById('reset-session-btn');
   const sessionIdDisplay = document.getElementById('session-id-display');
   const headerStatus = document.getElementById('header-status');
@@ -64,19 +65,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (indicator) indicator.remove();
   }
 
-  async function startSession(pseudonym, caseId) {
+  async function startSession(pseudonym, caseId, targetPersona = null) {
     startSessionBtn.disabled = true;
     startSessionBtn.innerText = 'กำลังสร้างเซสชัน...';
 
     try {
+      const payload = {
+        student_pseudonym: pseudonym || 'STD_01',
+        case_id: caseId || 'no_display_ram',
+        activity_mode: 'learning',
+      };
+      if (targetPersona && targetPersona !== 'auto') {
+        payload.target_persona = targetPersona;
+      }
+
       const res = await fetch('/api/session/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          student_pseudonym: pseudonym || 'STD_01',
-          case_id: caseId || 'no_display_ram',
-          activity_mode: 'learning',
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) {
@@ -113,6 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
       startSessionBtn.style.background = 'var(--bg-surface-elevated)';
       pseudonymInput.disabled = true;
       caseSelect.disabled = true;
+      if (personaSelect) personaSelect.disabled = true;
 
       chatInput.focus();
       return true;
@@ -132,7 +139,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!currentSessionId) {
       const pseudo = pseudonymInput ? pseudonymInput.value.trim() : 'STD_01';
       const cId = caseSelect ? caseSelect.value : 'no_display_ram';
-      const success = await startSession(pseudo, cId);
+      const tPersona = personaSelect ? personaSelect.value : 'auto';
+      const success = await startSession(pseudo, cId, tPersona);
       if (!success) return;
     }
 
@@ -180,7 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
     startSessionBtn.addEventListener('click', () => {
       const pseudo = pseudonymInput.value.trim() || 'STD_01';
       const cId = caseSelect.value;
-      startSession(pseudo, cId);
+      const tPersona = personaSelect ? personaSelect.value : 'auto';
+      startSession(pseudo, cId, tPersona);
     });
   }
 
@@ -193,6 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
         startSessionBtn.style.background = '';
         pseudonymInput.disabled = false;
         caseSelect.disabled = false;
+        if (personaSelect) personaSelect.disabled = false;
         if (headerStatus) headerStatus.innerText = 'พร้อมเข้าสู่ระบบการเรียนรู้';
         if (headerStatusDot) headerStatusDot.style.background = 'var(--warning)';
         appendMessage('เซสชันถูกรีเซ็ตแล้ว กรุณากำหนดรหัสนามแฝงและเริ่มเซสชันใหม่ครับ', 'assistant', true);

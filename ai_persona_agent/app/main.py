@@ -80,30 +80,84 @@ class OfflineSimulatedClient:
                 ],
             )
 
-        # Contextual replies based on common troubleshooting themes
-        if "ไฟติด" in user_text and ("จอ" in user_text or "ภาพ" in user_text):
-            reply = (
-                "อาการเปิดเครื่องแล้วพัดลมหมุน ไฟติด แต่หน้าจอไม่มีสัญญาณภาพ "
-                "แนะนำให้ตรวจสอบ 2 จุดหลัก: 1) สายสัญญาณจอภาพและสถานะจอ 2) ถอดแผงแรม (RAM) "
-                "ออกมาทำความสะอาดหน้าสัมผัสด้วยยางลบดินสอแล้วติดตั้งกลับให้แน่นครับ"
-            )
-        elif "ip" in text_lower or "169.254" in user_text:
-            reply = (
-                "การที่เครื่องได้รับหมายเลข 169.254.x.x แสดงว่าเกิดสภาวะ APIPA ไม่ได้รับ IP จาก DHCP "
-                "ขอให้ตรวจสอบสายแลน การเชื่อมต่อไปยัง Switch หรือตรวจสอบบริการ DHCP Server ครับ"
-            )
-        elif "dns" in text_lower:
-            reply = (
-                "ปัญหาการเข้าเว็บไซต์ผ่านชื่อโดเมนไม่ได้ อาจเกิดจาก DNS Server ไม่ตอบสนอง "
-                "ลองใช้คำสั่ง nslookup เพื่อตรวจสอบความถูกต้องของการแปลงชื่อครับ"
-            )
-        else:
-            reply = (
-                f"ยินดีให้คำปรึกษาครับ จากข้อสังเกต '{user_text[:30]}' "
-                "ขอให้นักศึกษาเริ่มตั้งสมมติฐานและเลือกเครื่องมือทดสอบที่เหมาะสมตามลำดับขั้นตอนครับ"
-            )
+        # Check active persona from system prompt
+        system_text = messages[0].get("content", "") if messages else ""
+        is_tech = ("Observe" in system_text and "Verify" in system_text) or "Technician" in system_text
+        is_coach = ("Hypothesis" in system_text and "Decision" in system_text) or "Coach" in system_text
 
-        return OfflineModelResponse(content=reply, tokens_used=145)
+        # 1. Technician Style (Observe -> Check -> Test -> Verify)
+        if is_tech:
+            if "ไฟติด" in user_text and ("จอ" in user_text or "ภาพ" in user_text):
+                reply = (
+                    "**[การสังเกต (Observe)]** พบอาการไฟสถานะติด พัดลมหมุน แต่ไม่มีสัญญาณภาพบนจอ\n\n"
+                    "⚠️ **[ข้อควรระวังความปลอดภัย]** ปิดสวิตช์และถอดปลั๊กไฟทุกครั้งก่อนเปิดฝาเคส เพื่อป้องกันไฟฟ้าดูดและความเสียหายจากไฟฟ้าสถิต\n\n"
+                    "**[ขั้นตอนการตรวจเช็กและทดสอบ (Check & Test)]**\n"
+                    "1. ตรวจสอบการเชื่อมต่อสายสัญญาณจอภาพ (VGA/HDMI)\n"
+                    "2. ฟังเสียงสัญญาณปี๊บ (Beep code) จากลำโพงเมนบอร์ด\n"
+                    "3. ถอดแผงแรม (RAM) ออกมาทำความสะอาดหน้าสัมผัสทองแดงด้วยยางลบดินสอ แล้วเสียบกลับลงล็อกให้แน่น\n\n"
+                    "**[การยืนยันผล (Verify)]** เสียบปลั๊กและเปิดเครื่องใหม่อีกครั้งเพื่อสังเกตว่ามีสัญญาณภาพกลับมาหรือไม่ครับ"
+                )
+            elif "ip" in text_lower or "169.254" in user_text:
+                reply = (
+                    "**[การสังเกต (Observe)]** อุปกรณ์ได้รับ IP 169.254.x.x (APIPA) ไม่สามารถออกเครือข่ายได้\n\n"
+                    "**[ขั้นตอนการตรวจเช็กและทดสอบ (Check & Test)]**\n"
+                    "1. ตรวจสอบสถานะไฟ Link LED ที่พอร์ตแลนด้านหลังเครื่อง\n"
+                    "2. ทดสอบใช้คำสั่ง ipconfig /release และ ipconfig /renew เพื่อขอรับ IP ใหม่\n"
+                    "3. สลับสายแลนหรือพอร์ต Switch เพื่อตัดประเด็นสายชำรุด\n\n"
+                    "**[การยืนยันผล (Verify)]** ใช้คำสั่ง ping 127.0.0.1 เพื่อตรวจสอบว่า Network Adapter ทำงานปกติครับ"
+                )
+            else:
+                reply = (
+                    f"**[ช่างเทคนิคคอมพิวเตอร์]** รับทราบข้อสังเกต '{user_text[:25]}'\n"
+                    "⚠️ คำเตือนความปลอดภัย: ตัดการเชื่อมต่อไฟฟ้าก่อนสัมผัสอุปกรณ์ฮาร์ดแวร์เสมอ\n"
+                    "ขอให้ระบุขั้นตอนการตรวจวัดหรืออุปกรณ์ที่คุณต้องการทดสอบเป็นลำดับถัดไปครับ"
+                )
+
+        # 2. Troubleshooting Coach Style (Hypothesis -> Evidence -> Question -> Decision)
+        elif is_coach:
+            if "ไฟติด" in user_text and ("จอ" in user_text or "ภาพ" in user_text):
+                reply = (
+                    "**[วิเคราะห์สมมติฐาน (Hypothesis)]** อาการเปิดติดแต่ไม่มีภาพ สมมติฐานที่เป็นไปได้มี 3 ประเด็นหลัก:\n"
+                    "1. แผง RAM หรือ Slot สกปรก/หลวม ทำให้ไม่ผ่านขั้นตอน POST\n"
+                    "2. จอภาพหรือสายสัญญาณชำรุด\n"
+                    "3. ภาคจ่ายไฟ (Power Supply) จ่ายไฟ 12V ไม่สมบูรณ์\n\n"
+                    "**[ตรวจสอบหลักฐาน (Evidence)]** ในสถานการณ์จำลองนี้ คุณได้รับหลักฐานเรื่องเสียง Beep code จากเมนบอร์ดแล้วหรือยังครับ?\n\n"
+                    "**[คำถามกระตุ้นการตัดสินใจ (Question & Decision)]** หากต้องการจำแนกระหว่าง 'ปัญหาที่จอ' กับ 'ปัญหาที่เมนบอร์ด/RAM' นักศึกษาจะเลือกดำเนินการทดสอบใดก่อน เพราะเหตุใดครับ?"
+                )
+            elif "ip" in text_lower or "169.254" in user_text:
+                reply = (
+                    "**[วิเคราะห์สมมติฐาน (Hypothesis)]** หมายเลข 169.254 ชี้ว่าระบบ OS กำหนด IP ชั่วคราวเนื่องจากไม่พบการตอบรับจาก DHCP Server\n\n"
+                    "**[ตรวจสอบหลักฐาน (Evidence)]** ให้พิจารณาว่าปัญหาอยู่ที่เครื่องเรา (Client), ตัวกลาง (สายแลน/Switch) หรือ Server\n\n"
+                    "**[คำถามกระตุ้นการตัดสินใจ (Question & Decision)]** ระหว่าง 'ตั้งค่า Static IP ทดสอบ' กับ 'ตรวจสอบบริการ DHCP' วิธีใดช่วยยืนยันขอบเขตของปัญหาได้ชัดเจนกว่ากันครับ?"
+                )
+            else:
+                reply = (
+                    f"**[โค้ชวิเคราะห์สาเหตุ]** จากคำถาม '{user_text[:25]}'\n"
+                    "ลองตั้งสมมติฐานชั่วคราวมาก่อน 1 ข้อครับ ว่าอะไรน่าจะเป็นสาเหตุรากเหง้าของปัญหานี้ แล้วเรามาดูหลักฐานสนับสนุนร่วมกันครับ"
+                )
+
+        # 3. Foundation Tutor Style (Explain -> Example -> Check)
+        else:
+            if "ไฟติด" in user_text and ("จอ" in user_text or "ภาพ" in user_text):
+                reply = (
+                    "**[คำอธิบายหลักการ (Explain)]** เมื่อเรากดปุ่ม Power เมนบอร์ดจะเริ่มกระบวนการ POST (Power-On Self-Test) เพื่อตรวจความพร้อมของ CPU, RAM และอุปกรณ์แสดงผล หากอุปกรณ์ใดบกพร่อง การบูตจะหยุดลงทำให้ไม่มีสัญญาณภาพส่งไปที่จอ\n\n"
+                    "**[ตัวอย่างเปรียบเทียบ (Example)]** เปรียบเสมือนร่างกายที่หัวใจเต้นและไฟติด แต่สมองส่วนประมวลผลความจำ (RAM) ไม่ตอบรับ จึงยังไม่สามารถลืมตาตื่นได้\n\n"
+                    "⚠️ *ข้อควรระวัง: ถอดปลั๊กไฟทุกครั้งก่อนจับต้องอุปกรณ์ภายใน*\n\n"
+                    "**[คำถามตรวจสอบความเข้าใจ (Check)]** จากหลักการข้างต้น นักศึกษาคิดว่าควรเริ่มตรวจเช็กการติดตั้งหน่วยความจำ (RAM) หรือสายสัญญาณจอภาพก่อนดีครับ?"
+                )
+            elif "ip" in text_lower or "169.254" in user_text:
+                reply = (
+                    "**[คำอธิบายหลักการ (Explain)]** หมายเลข 169.254 เรียกว่า APIPA เกิดขึ้นเมื่อคอมพิวเตอร์ส่งคำขอ IP ผ่านโปรโตคอล DHCP แต่ไม่ได้รับการตอบรับภายในเวลาที่กำหนด\n\n"
+                    "**[ตัวอย่างเปรียบเทียบ (Example)]** เหมือนกับการส่งจดหมายไปที่ทำการไปรษณีย์แต่จดหมายตกหล่นระหว่างทาง เราจึงต้องใช้ที่อยู่ชั่วคราวแก้ขัดไปก่อน\n\n"
+                    "**[คำถามตรวจสอบความเข้าใจ (Check)]** นักศึกษาคิดว่าเราควรตรวจสอบการเชื่อมต่อสายแลน หรือบริการ DHCP Server บนเครือข่ายก่อนครับ?"
+                )
+            else:
+                reply = (
+                    f"**[ผู้ช่วยสอนมโนทัศน์พื้นฐาน]** ยินดีอธิบายเพิ่มเติมครับ สำหรับประเด็น '{user_text[:25]}'\n"
+                    "หัวใจสำคัญของการแก้ปัญหาคือการเข้าใจหน้าที่ของอุปกรณ์ทีละชิ้น ลองอธิบายมโนทัศน์ที่คุณเข้าใจมาได้เลยครับ"
+                )
+
+        return OfflineModelResponse(content=reply, tokens_used=180)
 
 
 # Model client setup (real or offline simulation)
@@ -255,6 +309,7 @@ class StartSessionRequest(BaseModel):
     case_id: str
     activity_mode: str = "learning"
     rubric_scores: Optional[Dict[str, int]] = None
+    target_persona: Optional[str] = None
 
 
 class ChatRequest(BaseModel):
@@ -287,9 +342,19 @@ def start_session(req: StartSessionRequest):
     }
     rubric = RubricScores(**full_scores)
 
-    # Check for teacher override
-    override_info = teacher_overrides.get(pseudonym)
-    if override_info:
+    # Check for direct persona choice or teacher override
+    target = req.target_persona.strip() if req.target_persona else ""
+    valid_personas = [p.value for p in PersonaId]
+
+    if target and target in valid_personas:
+        assignment = Assignment(
+            student_pseudonym=pseudonym,
+            rubric_scores=rubric,
+            teacher_override=PersonaId(target),
+            override_reason=f"Explicit selection for testing: {target}",
+        )
+    elif pseudonym in teacher_overrides:
+        override_info = teacher_overrides[pseudonym]
         assignment = Assignment(
             student_pseudonym=pseudonym,
             rubric_scores=rubric,
