@@ -1,0 +1,31 @@
+{
+  "case_id": "dhcp_ip",
+  "version": "v1.0",
+  "title": "เครื่องไม่ได้รับหมายเลข IP และขึ้น Unidentified Network (APIPA / DHCP Issue)",
+  "observable_symptoms": "คอมพิวเตอร์เชื่อมต่อสาย LAN มีไฟสถานะพอร์ต RJ-45 กะพริบ แต่สัญลักษณ์เครือข่ายที่แถบงานขึ้นเครื่องหมายตกใจสีเหลือง และขึ้นสถานะ 'No Internet Access / Unidentified Network'",
+  "safety_notes": "การตรวจสอบทางเครือข่ายไม่ต้องเปิดฝาเคส แต่ให้ระวังการกดรีเซ็ตเราเตอร์หรือถอดสายสัญญาณของเครื่องเซิร์ฟเวอร์ส่วนกลางในห้องปฏิบัติการ",
+  "allowed_evidence": {
+    "ipconfig_all": {
+      "name": "ผลคำสั่ง ipconfig /all",
+      "data": "Ethernet adapter: IPv4 Address: 169.254.45.122 (Automatic Private IP Addressing - APIPA), Subnet Mask: 255.255.0.0, Default Gateway: ว่างเปล่า, DHCP Enabled: Yes"
+    },
+    "ping_gateway": {
+      "name": "ผลการทดสอบ ping ไปยังเราเตอร์ห้องเรียน (192.168.1.1)",
+      "data": "Destination host unreachable (เนื่องจากเครื่องอยู่ในวง 169.254.x.x ซึ่งคนละ Subnet กับเครือข่ายจริง)"
+    },
+    "dhcp_service_status": {
+      "name": "สถานะบริการ DHCP Client ใน Windows",
+      "data": "DHCP Client service: Status = Running, Startup type = Automatic"
+    },
+    "switch_port_inspection": {
+      "name": "การตรวจสอบสาย LAN และพอร์ตสวิตช์",
+      "data": "สาย LAN เสียบแน่น ไฟ Link สีเขียวติด แต่สายที่เชื่อมต่อจาก Switch ไปยังตัวแจก IP (Router/DHCP Server) ถูกถอดออกค้างไว้"
+    },
+    "post_cable_reconnect_test": {
+      "name": "ผลการเชื่อมต่อสายและสั่ง ipconfig /renew",
+      "data": "หลังจากเสียบสาย Uplink ระหว่าง Switch กับ DHCP Server แล้วสั่ง ipconfig /renew เครื่องได้รับ IPv4 Address: 192.168.1.45, Subnet Mask: 255.255.255.0, Default Gateway: 192.168.1.1 และเข้าอินเทอร์เน็ตได้สำเร็จ"
+    }
+  },
+  "root_cause": "เครื่องลูกข่ายไม่สามารถติดต่อ DHCP Server ได้เนื่องจากสายสัญญาณ Uplink ระหว่าง Switch กับ Router หลุด ทำให้ระบบ Windows กำหนดหมายเลข APIPA (169.254.x.x) อัตโนมัติซึ่งไม่สามารถเชื่อมต่อออกนอกวงได้",
+  "verification_criteria": "เมื่อเชื่อมต่อสายสัญญาณสมบูรณ์และขอรับ IP ใหม่ เครื่องต้องได้รับหมายเลข IPv4 ในคลาส 192.168.1.x พร้อม Default Gateway 192.168.1.1 และสถานะขึ้น Connected"
+}

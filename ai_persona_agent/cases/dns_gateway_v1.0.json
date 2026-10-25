@@ -1,0 +1,31 @@
+{
+  "case_id": "dns_gateway",
+  "version": "v1.0",
+  "title": "เชื่อมต่อเครือข่ายภายในได้แต่เปิดเว็บไซต์ไม่ได้ (DNS and Gateway Misconfiguration)",
+  "observable_symptoms": "คอมพิวเตอร์เข้าเว็บเบราว์เซอร์แล้วขึ้นข้อความ 'Server IP address could not be found (DNS_PROBE_FINISHED_BAD_CONFIG)' ทั้งที่สถานะ Network แสดงว่า Connected",
+  "safety_notes": "ก่อนแก้ไขการตั้งค่าเครือข่าย ให้จดบันทึกค่าเดิมไว้เสมอ เพื่อให้สามารถกู้คืนกลับมาได้หากเกิดข้อผิดพลาด",
+  "allowed_evidence": {
+    "ipconfig_display": {
+      "name": "ผลคำสั่ง ipconfig /all",
+      "data": "IPv4 Address: 192.168.1.55, Subnet Mask: 255.255.255.0, Default Gateway: 192.168.1.1, DNS Servers: 192.168.1.250 (หมายเลขเครื่องที่ไม่เปิดใช้งานจริง)"
+    },
+    "ping_local_gateway": {
+      "name": "ผลการ ping ไปยัง Default Gateway (192.168.1.1)",
+      "data": "Reply from 192.168.1.1: bytes=32 time<1ms TTL=64 (สามารถติดต่อเราเตอร์ภายในได้ปกติ)"
+    },
+    "ping_public_ip": {
+      "name": "ผลการ ping ไปยัง Public IP ตรงๆ เช่น 8.8.8.8",
+      "data": "Reply from 8.8.8.8: bytes=32 time=12ms TTL=115 (สามารถออกสู่อินเทอร์เน็ตได้ผ่านหมายเลข IP ตรง)"
+    },
+    "nslookup_test": {
+      "name": "ผลการทดสอบคำสั่ง nslookup google.com",
+      "data": "DNS request timed out. timeout was 2 seconds. *** Can't find server name for address 192.168.1.250: Timed out"
+    },
+    "post_dns_correction_test": {
+      "name": "ผลหลังเปลี่ยน DNS เป็น 8.8.8.8 หรือรับผ่าน DHCP",
+      "data": "คำสั่ง nslookup google.com คืนค่า Address: 142.250.x.x และเว็บเบราว์เซอร์สามารถโหลดหน้าเว็บได้ตามปกติทันที"
+    }
+  },
+  "root_cause": "การกำหนดค่า DNS Server แบบ Static ผิดพลาดเป็น 192.168.1.250 ซึ่งไม่มีเครื่องเซิร์ฟเวอร์ให้บริการอยู่ ทำให้ไม่สามารถแปลงชื่อโดเมน (Domain Name) เป็นหมายเลข IP ได้ แม้เครือข่ายภายนอกจะเชื่อมต่อได้ปกติ",
+  "verification_criteria": "เมื่อตั้งค่า DNS ให้ถูกต้อง คำสั่ง nslookup ต้องสามารถแปลงชื่อโฮสต์ได้ และเว็บเบราว์เซอร์ต้องเปิดหน้าเว็บได้โดยไม่พบข้อผิดพลาด DNS_PROBE_FINISHED_BAD_CONFIG"
+}
