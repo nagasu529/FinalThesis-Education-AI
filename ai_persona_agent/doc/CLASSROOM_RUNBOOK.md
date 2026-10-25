@@ -50,10 +50,10 @@ APP_HOST=0.0.0.0
 APP_PORT=8000
 
 # กำหนด OpenAI API Key (ใช้เฉพาะ server-side ห้ามส่งให้ผู้เรียน)
-OPENAI_API_KEY=sk-proj-YOUR_ACTUAL_API_KEY_HERE
+OPENAI_API_KEY=your_openai_api_key_here
 
 # รหัสผ่านเฉพาะของผู้สอน (Instructor Secret Key)
-SESSION_SECRET_KEY=YOUR_SECURE_INSTRUCTOR_PASSWORD_HERE
+SESSION_SECRET_KEY=your_instructor_secret_key_here
 
 DEFAULT_MODEL=gpt-6.1-sol
 DEFAULT_REASONING_EFFORT=medium
