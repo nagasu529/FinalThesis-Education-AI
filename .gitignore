@@ -1,0 +1,58 @@
+# Byte-compiled / optimized / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Environment and virtual environments
+.venv/
+env/
+venv/
+ENV/
+.env
+.env.*
+!.env.example
+
+# OS artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project runtime data, databases, logs, and exports
+data/*
+!data/.gitkeep
+**/data/*
+!**/data/.gitkeep
+database/
+**/database/
+*.db
+*.sqlite
+*.sqlite3
+logs/
+**/logs/
+*.log
+exports/
+**/exports/
+
+# Confidential sources and binary documents across all doc levels
+doc/**/*.pdf
+doc/**/*.docx
+*.pdf
+*.docx
+
+# IDE and local editor artifacts
+.idea/
+.vscode/
+*.swp
+*.swo
