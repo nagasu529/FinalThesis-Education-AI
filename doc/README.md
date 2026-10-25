@@ -37,10 +37,12 @@
 - [`AI_Persona_Classroom_Research_MASTER_BASELINE_v1.0.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/01_authority/AI_Persona_Classroom_Research_MASTER_BASELINE_v1.0.md): กรอบวิจัยแม่บทที่ล็อกไว้สมบูรณ์ (SHA-256: `3aea1edf...`)
 - [`04_RESEARCH_DESIGN_LOCK_v1.3.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/01_authority/04_RESEARCH_DESIGN_LOCK_v1.3.md): บันทึกการล็อกรายละเอียดปฏิบัติการรุ่นปัจจุบัน
 
-### 02_chapters (ร่างบทวิจัยและเล่มรวมบทที่ 1–3)
+### 02_chapters (ร่างบทวิจัยและเล่มรวมบทที่ 1–5)
 - [`01_CHAPTER_1_DRAFT_v0.2.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/01_CHAPTER_1_DRAFT_v0.2.md): ร่างบทที่ 1 ฉบับปรับปรุงพร้อมข้อมูล มคอ.3
 - [`02_CHAPTER_2_DRAFT_v0.2.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/02_CHAPTER_2_DRAFT_v0.2.md): ร่างบทที่ 2 วรรณกรรมที่เกี่ยวข้องและกรอบแนวคิดการวิจัย
-- [`03_CHAPTER_3_DRAFT_v0.3.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/03_CHAPTER_3_DRAFT_v0.3.md): ร่างบทที่ 3 วิธีดำเนินการวิจัย (เขียนด้วยอนาคตกาล)
+- [`03_CHAPTER_3_DRAFT_v0.3.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/03_CHAPTER_3_DRAFT_v0.3.md): ร่างบทที่ 3 วิธีดำเนินการวิจัย ผนวกสถาปัตยกรรมระบบ 5 ชั้น ผัง Router 3.1–3.3
+- [`04_CHAPTER_4_DRAFT_v0.1.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/04_CHAPTER_4_DRAFT_v0.1.md): ร่างบทที่ 4 ผลการวิจัย (ผลการทดสอบระบบ AI 61 รายการ, Benchmark Gate B, Concurrency 20 ผู้เรียน และแม่แบบ CAR 6 มิติ)
+- [`05_CHAPTER_5_DRAFT_v0.1.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/05_CHAPTER_5_DRAFT_v0.1.md): ร่างบทที่ 5 สรุปผล อภิปรายผลตามทฤษฎี Scaffolding / Cognitive Apprenticeship และข้อเสนอแนะ
 - [`AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_DRAFT_v0.3.docx`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_DRAFT_v0.3.docx): เล่มรวมร่างบทที่ 1–3 สำหรับตรวจทานและส่งมอบ
 - [`AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_PREVIEW_v0.3.pdf`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_PREVIEW_v0.3.pdf): ตัวอย่างเล่มรวมบทที่ 1–3 ฉบับพรีวิวสำหรับตรวจการจัดรูปเล่ม
 

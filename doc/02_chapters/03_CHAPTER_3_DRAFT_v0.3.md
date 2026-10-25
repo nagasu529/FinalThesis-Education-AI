@@ -103,9 +103,122 @@ APT เป็นโครงสร้างการเรียนของผ�
 - เตือนการตัดไฟ/ป้องกันข้อมูลก่อนคำแนะนำที่มีความเสี่ยง
 - เมื่อเกินขอบเขต ให้หยุดและส่งต่อผู้สอน
 
-### 4.4 การควบคุมความสม่ำเสมอของนวัตกรรม
+### 4.4 สถาปัตยกรรมและผังการทำงานของระบบตัวช่วยการเรียนรู้ AI แบบกำหนดบทบาท
 
-ก่อนใช้ ผู้วิจัยกำหนด prompt และ policy เป็นรุ่น ระบุวันที่ ผู้ให้บริการ ผลิตภัณฑ์ ชื่อ/รหัสโมเดล วิธีเข้าถึง การตั้งค่าที่ควบคุมได้ และสถานะ memory/data control ใช้ prompt ทดสอบอย่างน้อย 3 สถานการณ์ต่อ Persona แล้วตรวจด้วย behavior checklist ระหว่างดำเนินงาน ผู้วิจัยบันทึกการเปลี่ยนแปลง prompt หรือโมเดลทุกครั้ง ไม่เปลี่ยนกลางวงจรโดยไม่มีเหตุผลด้านความปลอดภัย หากจำเป็นต้องเปลี่ยนเร่งด่วนให้บันทึกสาเหตุ ผลกระทบ และข้อมูลที่ได้รับผล รุ่นระบบ AI ยังไม่ถูกล็อกในเอกสารฉบับนี้และต้องตัดสินใจก่อนนำ Persona ไปใช้จริง
+เพื่อให้นวัตกรรมมีความโปร่งใส ควบคุมได้ และสามารถตรวจสอบย้อนกลับตามระเบียบวิธีวิจัย ผู้วิจัยได้พัฒนาเว็บแอปพลิเคชันจำลองห้องเรียน (AI Persona Classroom Simulator) ด้วยภาษา Python 3.12 ภายใต้เฟรมเวิร์ก FastAPI เชื่อมต่อกับ OpenAI Agents SDK และ Responses API โดยมีสถาปัตยกรรมและผังการทำงานดังนี้
+
+```mermaid
+graph TD
+    subgraph Client_Layer ["1. ส่วนติดต่อผู้ใช้ (Client Interface Layer)"]
+        UI_Student["ส่วนนักศึกษา (/student)<br>• รหัสนามแฝง (Pseudonym)<br>• คลังโจทย์ 3 กรณี<br>• แชตและปุ่มคำถามด่วน"]
+        UI_Instructor["ส่วนผู้สอน (/instructor)<br>• มอนิเตอร์เซสชัน Real-time<br>• Emergency Stop<br>• Teacher Override"]
+    end
+
+    subgraph API_Guardrails ["2. การควบคุมความปลอดภัย (API & Guardrails Layer)"]
+        API_Gate["FastAPI Gateway & Access Controller"]
+        PII_Filter["Input PII Sanitizer<br>(ตรวจจับ/ปิดบังข้อมูลบุคคล)"]
+        Safety_Check["Safety & Guardrails Interceptor<br>(เตือนความปลอดภัยไฟฟ้า/สกัดกั้นเฉลย)"]
+        Mode_Enforcer["Activity Mode Enforcer<br>(ปิดกั้น AI ใน Baseline/Post/Transfer: 403)"]
+    end
+
+    subgraph Core_Pedagogy ["3. ชั้นการจัดการบทบาทการสอน (Core Pedagogical Layer)"]
+        Router{"Deterministic Persona Router<br>(จัดสรรตาม Rubric 6 มิติ)"}
+        Override_Handler["Teacher Override Handler<br>(บันทึกเหตุผลทางวิชาการ)"]
+        Tutor["📘 Foundation Tutor<br>(Explain → Example → Check)"]
+        Tech["🛠️ Technician<br>(Observe → Check → Test → Verify)"]
+        Coach["🧠 Troubleshooting Coach<br>(Hypothesis → Evidence → Question → Decision)"]
+    end
+
+    subgraph Knowledge_Tools ["4. ชั้นคลังข้อมูลและเครื่องมือ (Tools & Knowledge Layer)"]
+        CaseBank[("Case Bank (Read-only)<br>• Case 1: No Display / RAM<br>• Case 2: DHCP IP Failure<br>• Case 3: DNS Gateway Loop")]
+        EvidenceTool["request_case_evidence<br>(ดึงหลักฐานตามสิทธิ์จำกัด)"]
+    end
+
+    subgraph Persistence_Audit ["5. ชั้นจัดเก็บและตรวจสอบย้อนกลับ (Persistence & Audit Layer)"]
+        DB[(SQLite WAL Database<br>sessions, messages, audits)]
+        AuditLog["Audit Recorder<br>(สแนปช็อต SHA-256 Prompt/Case)"]
+        Exporter["DataExporter<br>(ส่งออก 3 โปรไฟล์วิจัย)"]
+    end
+
+    UI_Student --> API_Gate
+    UI_Instructor --> API_Gate
+    API_Gate --> Mode_Enforcer
+    Mode_Enforcer --> PII_Filter
+    PII_Filter --> Router
+    Router -->|มโนทัศน์บกพร่อง| Tutor
+    Router -->|ขั้นตอนไม่ปลอดภัย| Tech
+    Router -->|ขาดการเชื่อมโยงหลักฐาน| Coach
+    Override_Handler -.-> Router
+
+    Tutor --> Safety_Check
+    Tech --> Safety_Check
+    Coach --> Safety_Check
+
+    Tutor -.-> EvidenceTool
+    Tech -.-> EvidenceTool
+    Coach -.-> EvidenceTool
+    EvidenceTool --> CaseBank
+
+    Safety_Check --> DB
+    DB --> AuditLog
+    AuditLog --> Exporter
+```
+**ภาพที่ 3.1 สถาปัตยกรรมระบบตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท (AI Persona Classroom Architecture)**
+
+ผังการทำงานของการจัดสรรบทบาท (Deterministic Persona Router) ทำงานบนกฎลำดับความสำคัญเด็ดขาด (Strict Priority Hierarchy) โดยไม่พึ่งพาการตัดสินใจของ Large Language Model เพื่อตัดปัญหาความไม่แน่นอน (Non-determinism) ดังแสดงในภาพที่ 3.2
+
+```mermaid
+flowchart TD
+    Start([เริ่มต้นประเมินเพื่อจัดสรรบทบาท]) --> CheckOverride{ผู้สอนระบุ<br>Teacher Override หรือไม่?}
+    CheckOverride -- ใช่ --> ApplyOverride[จัดสรรบทบาทตามคำสั่งผู้สอน<br>พร้อมบันทึกเหตุผลทางวิชาการลง Audit Log] --> End([สิ้นสุดการจัดสรร])
+    CheckOverride -- ไม่ใช่ --> CheckDeficit1{มิติที่ 1 หรือ 2 < 2<br>(Problem ID / Hypothesis)}
+    CheckDeficit1 -- ใช่ --> AssignTutor[จัดสรร: 📘 Foundation Tutor<br>รูปแบบ: Explain → Example → Check] --> End
+    CheckDeficit1 -- ไม่ใช่ --> CheckDeficit2{มิติที่ 3 หรือ 6 < 2<br>(Diagnostic Plan / Verification)}
+    CheckDeficit2 -- ใช่ --> AssignTech[จัดสรร: 🛠️ Technician<br>รูปแบบ: Observe → Check → Test → Verify] --> End
+    CheckDeficit2 -- ไม่ใช่ --> CheckDeficit3{มิติที่ 4 หรือ 5 < 2 หรือผ่านครบ<br>(Evidence / Decision หรือคะแนนสูง)}
+    CheckDeficit3 -- ใช่ --> AssignCoach[จัดสรร: 🧠 Troubleshooting Coach<br>รูปแบบ: Hypothesis → Evidence → Question → Decision] --> End
+```
+**ภาพที่ 3.2 ผังการทำงานของระบบจัดสรรบทบาทแบบกำหนดผลลัพธ์แน่นอน (Deterministic Persona Routing Flowchart)**
+
+กระบวนการสนทนาระหว่างผู้เรียนกับระบบ AI ได้รับการควบคุมอย่างเข้มงวดในแต่ละรอบการสนทนา (Turn-by-turn Sequence) เพื่อความปลอดภัยทางจริยธรรมข้อมูลและการไม่เปิดเผยคำตอบก่อนเวลาอันควร ดังแสดงในภาพที่ 3.3
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Student as นักศึกษา (STD_xx)
+    participant Web as Classroom Web (FastAPI)
+    participant Guard as Safety & PII Guardrails
+    participant Router as Deterministic Router
+    participant Agent as Active AI Persona
+    participant Tool as Evidence Tool (Read-Only)
+    participant DB as SQLite WAL & Audit
+
+    Student->>Web: ส่งข้อความ /api/chat (session_id, message)
+    Web->>Guard: ตรวจสอบโหมดกิจกรรม (Deny Pre/Post/Transfer)
+    alt เป็นโหมดประเมิน (Baseline / Post / Transfer)
+        Guard-->>Student: ปฏิเสธการเข้าถึง (HTTP 403 Forbidden)
+    else เป็นโหมดฝึกปฏิบัติการ (Learning Mode)
+        Guard->>Guard: คัดกรองและสกัดข้อมูล PII
+        Guard->>Router: ดึงบทบาทที่กำหนดไว้ประจำเซสชัน
+        Router->>Agent: ประมวลผลบทสนทนาตาม System Prompt v1.0
+        opt ร้องขอผลตรวจทางเทคนิค
+            Agent->>Tool: request_case_evidence (item_id)
+            Tool-->>Agent: ส่งผลการตรวจตามความเป็นจริงในคลังโจทย์
+        end
+        Agent->>Guard: ตรวจสอบ Root Cause Disclosure & คำเตือนไฟฟ้าสถิต
+        Guard->>DB: บันทึก Turn-by-Turn (Raw Content & Visible Content แยกกัน)
+        Guard-->>Student: แสดงผลคำแนะนำทางการสอน (Scaffolding Reply)
+    end
+```
+**ภาพที่ 3.3 แผนภาพลำดับการสนทนาและการควบคุมความปลอดภัย (Guarded Turn-by-Turn Sequence)**
+
+### 4.5 การควบคุมความสม่ำเสมอและการล็อกรุ่นระบบ AI (Model & Prompt Bundle Lock v1.0)
+
+เพื่อควบคุมตัวแปรแทรกซ้อนจากการเปลี่ยนแปลงของระบบปัญญาประดิษฐ์ ผู้วิจัยได้กำหนดมาตรการควบคุมความสม่ำเสมอของนวัตกรรมอย่างเข้มงวด:
+1. **การล็อกเวอร์ชันคำสั่งระบบ (System Prompt Bundle v1.0):** คำสั่งระบบของทั้ง 3 บทบาท และนโยบายความปลอดภัยกลาง ได้รับการล็อกเวอร์ชันอย่างเป็นทางการที่ `v1.0` และตรวจสอบความสมบูรณ์ผ่านการแฮชแบบเข้ารหัส SHA-256 ทุกครั้งที่ระบบเริ่มทำงาน
+2. **การระบุรุ่นโมเดลและพารามิเตอร์คงที่:** กำหนดใช้งานโมเดล `gpt-6.1-sol` ภายใต้ Responses API โดยกำหนดระดับการใช้เหตุผล (Reasoning Effort) คงที่ที่ระดับ `medium` และอุณหภูมิการสร้างข้อความที่เป็นกลาง
+3. **การทดสอบเกณฑ์มาตรฐาน 9 สถานการณ์ (Benchmark Gate B):** ก่อนนำไปใช้ในห้องเรียนจริง ระบบต้องผ่านการประเมินสถานการณ์จำลอง 9 สถานการณ์ (F1–F3, T1–T3, C1–C3) ด้วยเกณฑ์คุณภาพ 10 ด้าน และเกณฑ์วิกฤตความปลอดภัย 4 ด้าน (ผ่านเกณฑ์ 100% ปราศจากความผิดพลาดวิกฤต)
+4. **มาตรการกรณีระบบขัดข้อง (Safe Fallback):** หากเกิดข้อผิดพลาดด้านเครือข่ายหรือเกินอัตราการเรียกใช้ (Rate Limit) ระบบจะแสดงข้อความแนะนำให้ผู้เรียนตรวจสอบขั้นตอนกับคู่มือปฏิบัติการและส่งต่อ (Escalate) ไปยังอาจารย์ผู้สอนทันทีโดยไม่หยุดชะงักการเรียนรู้
 
 ## 5. เครื่องมือที่ใช้ในการวิจัย
 
