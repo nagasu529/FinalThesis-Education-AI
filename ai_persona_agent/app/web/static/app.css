@@ -287,3 +287,23 @@ main {
   cursor: not-allowed;
   transform: none;
 }
+
+.quick-btn {
+  background: var(--bg-surface-elevated);
+  color: #c7d2fe;
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.quick-btn:hover {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}

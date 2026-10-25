@@ -13,31 +13,55 @@
       <div class="app-title">AI Persona Classroom Simulator</div>
     </div>
     <div class="status-indicator">
-      <div class="status-dot"></div>
-      <span id="header-status">ระบบปฏิบัติการพร้อมใช้งาน</span>
+      <div class="status-dot" id="header-status-dot"></div>
+      <span id="header-status">พร้อมเข้าสู่ระบบการเรียนรู้</span>
     </div>
   </header>
 
   <main>
     <aside class="sidebar">
-      <div class="card">
-        <h2 style="font-size: 15px; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">ข้อมูลการเรียนรู้</h2>
+      <!-- Session Setup Card -->
+      <div class="card" id="session-setup-card">
+        <h2 style="font-size: 15px; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">เข้าสู่ระบบห้องเรียน</h2>
+        
+        <div style="margin-bottom: 12px;">
+          <label for="pseudonym-input" style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">รหัสนามแฝงของคุณ (Pseudonym):</label>
+          <input type="text" id="pseudonym-input" class="chat-input" value="STD_01" placeholder="เช่น STD_01, STD_02" style="width: 100%; font-size: 14px; padding: 8px 12px;">
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="case-select" style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">กรณีจำลอง (Case):</label>
+          <select id="case-select" class="chat-input" style="width: 100%; font-size: 13.5px; padding: 8px 12px; background: var(--bg-surface-elevated); color: #fff;">
+            <option value="no_display_ram">Case 1: No Display / RAM Contact (ฮาร์ดแวร์)</option>
+            <option value="dhcp_ip">Case 2: DHCP IP / APIPA (ระบบเครือข่าย)</option>
+            <option value="dns_gateway">Case 3: DNS / Gateway Loop (บริการเครือข่าย)</option>
+          </select>
+        </div>
+
+        <button id="start-session-btn" class="send-btn" style="width: 100%; justify-content: center; padding: 10px 16px; font-weight: 600;">
+          🚀 เริ่มต้นเซสชันการเรียนรู้
+        </button>
+      </div>
+
+      <!-- Active Persona Card -->
+      <div class="card" id="persona-card" style="margin-top: 16px;">
+        <h2 style="font-size: 15px; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">บทบาท AI ที่จัดสรร</h2>
         <div class="persona-badge-container">
           <div class="persona-icon" id="persona-icon">🤖</div>
           <div class="persona-info">
-            <h3 id="persona-name">{{ persona_title or 'รอการจัดสรรบทบาท' }}</h3>
-            <p id="persona-desc">{{ persona_desc or 'กรุณาเริ่มต้นเซสชันเพื่อรับโจทย์จำลอง' }}</p>
+            <h3 id="persona-name">รอการเริ่มต้นเซสชัน</h3>
+            <p id="persona-desc">กรุณากด 'เริ่มต้นเซสชันการเรียนรู้' เพื่อรับการจัดสรรบทบาทตามเกณฑ์</p>
           </div>
         </div>
 
-        <div style="margin-top: 16px;">
-          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">รหัสนามแฝง (Pseudonym):</div>
-          <div style="font-weight: 600; color: #fff;" id="student-pseudonym">{{ student_pseudonym or 'STD_GUEST' }}</div>
-        </div>
-
-        <div style="margin-top: 12px;">
-          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">กรณีจำลอง (Case):</div>
-          <div style="font-weight: 500; font-size: 13.5px;" id="case-title">{{ case_title or 'No Display / RAM' }}</div>
+        <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 12px;">
+          <div>
+            <div style="font-size: 11px; color: var(--text-muted);">รหัสเซสชัน:</div>
+            <div style="font-size: 12px; font-family: monospace; color: #a5b4fc;" id="session-id-display">-</div>
+          </div>
+          <button id="reset-session-btn" style="background: none; border: 1px solid var(--border-color); color: var(--text-muted); padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer;">
+            เปลี่ยนเซสชัน
+          </button>
         </div>
       </div>
 
@@ -48,22 +72,26 @@
 
     <section class="card chat-container">
       <div class="chat-history" id="chat-history">
-        <div class="chat-bubble bubble-assistant">
-          สวัสดีครับ ยินดีต้อนรับสู่ห้องปฏิบัติการจำลองการวิเคราะห์ปัญหาฮาร์ดแวร์และระบบเครือข่าย กรุณาเริ่มสังเกตอาการและสอบถามข้อมูลเพื่อเริ่มการวินิจฉัยครับ
+        <div class="chat-bubble bubble-assistant" id="welcome-bubble">
+          👋 สวัสดีครับ ยินดีต้อนรับสู่ห้องปฏิบัติการจำลองการวิเคราะห์ปัญหาฮาร์ดแวร์และระบบเครือข่าย กรุณากรอกรหัสนามแฝงแล้วกด <strong>"เริ่มต้นเซสชันการเรียนรู้"</strong> ทางซ้ายมือ เพื่อเริ่มการฝึกปฏิบัติครับ
         </div>
       </div>
 
+      <!-- Quick prompts for rapid interaction -->
+      <div id="quick-actions" style="padding: 8px 16px; display: flex; gap: 8px; overflow-x: auto; border-top: 1px solid var(--border-color); background: rgba(0,0,0,0.15);">
+        <button class="quick-btn" data-text="เครื่องเปิดติด ไฟติด แต่หน้าจอไม่ขึ้นภาพ มีวิธีตรวจสอบอย่างไรครับ?">💡 เปิดติดไม่มีภาพ</button>
+        <button class="quick-btn" data-text="ขอผลการฟังเสียงสัญญาณปี๊บ (Beep code) จากเมนบอร์ดครับ">🔊 ฟัง Beep Code</button>
+        <button class="quick-btn" data-text="ผมควรเริ่มต้นตรวจเช็กสายสัญญาณและแผงแรม (RAM) ก่อนใช่หรือไม่ครับ?">🔍 ตรวจสอบ RAM</button>
+        <button class="quick-btn" data-text="เครื่องได้รับหมายเลข IP 169.254.x.x เกิดจากสาเหตุใดครับ?">🌐 IP 169.254 (APIPA)</button>
+      </div>
+
       <div class="chat-input-area">
-        <input type="text" id="chat-input" class="chat-input" placeholder="พิมพ์คำตอบ ข้อสังเกต หรือข้อสงสัยที่นี่..." autocomplete="off">
+        <input type="text" id="chat-input" class="chat-input" placeholder="พิมพ์ข้อสังเกต สมมติฐาน หรือคำถามที่ต้องการตรวจเช็ก..." autocomplete="off">
         <button id="send-btn" class="send-btn">ส่งข้อความ</button>
       </div>
     </section>
   </main>
 
-  <script>
-    const currentSessionId = "{{ session_id or '' }}";
-    const aiAllowed = {{ 'true' if ai_allowed else 'false' }};
-  </script>
   <script src="/static/student.js"></script>
 </body>
 </html>
