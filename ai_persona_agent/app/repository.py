@@ -51,6 +51,11 @@ class SessionRepository:
         stmt = select(SessionModel).where(SessionModel.is_active == True).order_by(SessionModel.created_at.desc())
         return list(self.db.scalars(stmt).all())
 
+    def list_all_sessions(self) -> List[SessionModel]:
+        """Lists all recorded sessions ordered by creation date."""
+        stmt = select(SessionModel).order_by(SessionModel.created_at.desc())
+        return list(self.db.scalars(stmt).all())
+
     def close_session(self, session_id: str) -> bool:
         """Marks a session as inactive."""
         session = self.get_session(session_id)

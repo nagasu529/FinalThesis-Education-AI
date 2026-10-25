@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Persona Classroom — ระบบฝึกปฏิบัติการวิเคราะห์และแก้ปัญหา</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <div class="logo-group">
+      <div class="logo-badge">ED28203</div>
+      <div class="app-title">AI Persona Classroom Simulator</div>
+    </div>
+    <div class="status-indicator">
+      <div class="status-dot"></div>
+      <span id="header-status">ระบบปฏิบัติการพร้อมใช้งาน</span>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <div class="card">
+        <h2 style="font-size: 15px; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">ข้อมูลการเรียนรู้</h2>
+        <div class="persona-badge-container">
+          <div class="persona-icon" id="persona-icon">🤖</div>
+          <div class="persona-info">
+            <h3 id="persona-name">{{ persona_title or 'รอการจัดสรรบทบาท' }}</h3>
+            <p id="persona-desc">{{ persona_desc or 'กรุณาเริ่มต้นเซสชันเพื่อรับโจทย์จำลอง' }}</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">รหัสนามแฝง (Pseudonym):</div>
+          <div style="font-weight: 600; color: #fff;" id="student-pseudonym">{{ student_pseudonym or 'STD_GUEST' }}</div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">กรณีจำลอง (Case):</div>
+          <div style="font-weight: 500; font-size: 13.5px;" id="case-title">{{ case_title or 'No Display / RAM' }}</div>
+        </div>
+      </div>
+
+      <div class="ethics-banner">
+        ⚠️ <strong>ข้อตกลงด้านจริยธรรม:</strong> ห้ามกรอกข้อมูลส่วนบุคคลจริง (ชื่อ, รหัสนักศึกษา, เบอร์โทรศัพท์, อีเมล) ลงในระบบเด็ดขาด ให้ใช้เฉพาะรหัสนามแฝงที่ได้รับเท่านั้น
+      </div>
+    </aside>
+
+    <section class="card chat-container">
+      <div class="chat-history" id="chat-history">
+        <div class="chat-bubble bubble-assistant">
+          สวัสดีครับ ยินดีต้อนรับสู่ห้องปฏิบัติการจำลองการวิเคราะห์ปัญหาฮาร์ดแวร์และระบบเครือข่าย กรุณาเริ่มสังเกตอาการและสอบถามข้อมูลเพื่อเริ่มการวินิจฉัยครับ
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" class="chat-input" placeholder="พิมพ์คำตอบ ข้อสังเกต หรือข้อสงสัยที่นี่..." autocomplete="off">
+        <button id="send-btn" class="send-btn">ส่งข้อความ</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const currentSessionId = "{{ session_id or '' }}";
+    const aiAllowed = {{ 'true' if ai_allowed else 'false' }};
+  </script>
+  <script src="/static/student.js"></script>
+</body>
+</html>

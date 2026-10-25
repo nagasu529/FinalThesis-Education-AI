@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructor Dashboard — AI Persona Classroom</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <div class="logo-group">
+      <div class="logo-badge" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">INSTRUCTOR</div>
+      <div class="app-title">แผงควบคุมผู้สอนและติดตามการประเมิน (Instructor Dashboard)</div>
+    </div>
+    <div class="status-indicator">
+      <div class="status-dot"></div>
+      <span>ระบบควบคุมเซสชันพร้อมใช้งาน</span>
+    </div>
+  </header>
+
+  <main style="flex-direction: column;">
+    <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h2 style="font-size: 18px; margin-bottom: 6px;">ควบคุมกิจกรรมในชั้นเรียน (Activity Controls)</h2>
+        <p style="font-size: 13px; color: var(--text-muted);">เปิด/ปิดกิจกรรม หรือหยุดการทำงานฉุกเฉินทุกเซสชัน</p>
+      </div>
+      <div style="display: flex; gap: 12px;">
+        <button id="btn-open-activity" class="send-btn" style="background: var(--success);">เปิดกิจกรรมใหม่</button>
+        <button id="btn-emergency-stop" class="send-btn" style="background: var(--danger);">หยุดทุกเซสชันฉุกเฉิน (Stop All)</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 16px;">
+      <h3 style="font-size: 16px; margin-bottom: 16px;">เซสชันผู้เรียนที่กำลังใช้งาน (Active Student Sessions)</h3>
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--border-color); text-align: left; color: var(--text-muted);">
+            <th style="padding: 10px;">รหัสนามแฝง</th>
+            <th style="padding: 10px;">กรณีปัญหา</th>
+            <th style="padding: 10px;">Persona ที่จัดสรร</th>
+            <th style="padding: 10px;">โหมดกิจกรรม</th>
+            <th style="padding: 10px;">สถานะ</th>
+            <th style="padding: 10px;">เวลาเริ่ม</th>
+          </tr>
+        </thead>
+        <tbody id="sessions-table-body">
+          {% for s in sessions %}
+          <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <td style="padding: 12px 10px; font-weight: 600;">{{ s.student_pseudonym }}</td>
+            <td style="padding: 12px 10px;">{{ s.case_id }}</td>
+            <td style="padding: 12px 10px;"><span style="background: rgba(99,102,241,0.15); color: #a5b4fc; padding: 4px 8px; border-radius: 4px;">{{ s.assigned_persona }}</span></td>
+            <td style="padding: 12px 10px;">{{ s.activity_mode }}</td>
+            <td style="padding: 12px 10px; color: var(--success);">{{ 'Active' if s.is_active else 'Closed' }}</td>
+            <td style="padding: 12px 10px; color: var(--text-muted);">{{ s.created_at.strftime('%H:%M:%S') if s.created_at else '-' }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" style="padding: 24px; text-align: center; color: var(--text-muted);">ยังไม่มีเซสชันที่เชื่อมต่อในขณะนี้</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
