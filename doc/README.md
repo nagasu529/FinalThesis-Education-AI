@@ -43,8 +43,10 @@
 - [`03_CHAPTER_3_DRAFT_v0.3.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/03_CHAPTER_3_DRAFT_v0.3.md): ร่างบทที่ 3 วิธีดำเนินการวิจัย ผนวกสถาปัตยกรรมระบบ 5 ชั้น ผัง Router 3.1–3.3
 - [`04_CHAPTER_4_DRAFT_v0.1.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/04_CHAPTER_4_DRAFT_v0.1.md): ร่างบทที่ 4 ผลการวิจัย (ผลการทดสอบระบบ AI 61 รายการ, Benchmark Gate B, Concurrency 20 ผู้เรียน และแม่แบบ CAR 6 มิติ)
 - [`05_CHAPTER_5_DRAFT_v0.1.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/05_CHAPTER_5_DRAFT_v0.1.md): ร่างบทที่ 5 สรุปผล อภิปรายผลตามทฤษฎี Scaffolding / Cognitive Apprenticeship และข้อเสนอแนะ
-- [`AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_DRAFT_v0.3.docx`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_DRAFT_v0.3.docx): เล่มรวมร่างบทที่ 1–3 สำหรับตรวจทานและส่งมอบ
-- [`AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_PREVIEW_v0.3.pdf`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_PREVIEW_v0.3.pdf): ตัวอย่างเล่มรวมบทที่ 1–3 ฉบับพรีวิวสำหรับตรวจการจัดรูปเล่ม
+- [`AI_PERSONA_RESEARCH_CHAPTERS_1-5_SUBMISSION_DRAFT_v0.1.docx`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-5_SUBMISSION_DRAFT_v0.1.docx): **เล่มรวมรายงานการวิจัยฉบับสมบูรณ์ 5 บท พร้อมภาพไดอะแกรมระบบและผลการทดสอบ (DOCX)**
+- [`figures/`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/figures): ไดอะแกรมวิชาการความละเอียดสูง 5 แผนภาพ (ภาพที่ 1.1, 3.1, 3.2, 3.3, 4.1)
+- [`AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_DRAFT_v0.3.docx`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_DRAFT_v0.3.docx): เล่มรวมร่างบทที่ 1–3 สำหรับตรวจทานและส่งมอบ (เดิม)
+- [`AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_PREVIEW_v0.3.pdf`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_PREVIEW_v0.3.pdf): ตัวอย่างเล่มรวมบทที่ 1–3 ฉบับพรีวิวสำหรับตรวจการจัดรูปเล่ม (เดิม)
 
 ### 03_instruments (เครื่องมือวิจัยและแบบประเมินผู้ทรงคุณวุฒิ)
 - [`05_INSTRUMENT_BLUEPRINT_AND_CALCULATION_TEMPLATES_v0.3.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/03_instruments/05_INSTRUMENT_BLUEPRINT_AND_CALCULATION_TEMPLATES_v0.3.md): พิมพ์เขียวเครื่องมือ, เกณฑ์ Rubric 6 มิติ 18 คะแนน, และแม่แบบคำนวณ
