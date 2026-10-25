@@ -125,7 +125,7 @@ $$\text{Draft} \longrightarrow \text{Review} \longrightarrow \text{Refine} \long
 
 ## 8. เกตและข้อกำหนดการพัฒนาระบบ AI Agent (AI-Agent Gates)
 
-- **สถานะปัจจุบัน:** ผ่าน Gate A (อนุมัติสถาปัตยกรรมและแผนพัฒนา) ดำเนินการ Task 1 ถึง Task 6 (Safe Bootstrap, Domain Contracts, Case Bank & Router, Guarded Agent Runtime, Persistence & Privacy Audit, และ 9-Scenario Evaluation Benchmark) สำเร็จแล้วในระดับ Offline Core (48/48 Tests Passed, Benchmark 9/9 Passed); อยู่ในสถานะเตรียมรายงาน Gate B สำหรับผู้วิจัยพิจารณาก่อนล็อกโมเดลจริง และ Gate C ก่อนใช้งานในชั้นเรียน
+- **สถานะปัจจุบัน:** พัฒนาระบบ AI Persona Classroom Simulator เสร็จสมบูรณ์ครบทั้ง 9 Tasks ตามแผนแม่บท (58/58 Unit & Integration Tests Passed, Benchmark 9/9 Passed, Clean-Room Release Verified, 20-Session Concurrency Verified); ระบบพร้อมสำหรับการส่งมอบ การเขียนรายงานวิจัย และการเข้าสู่ Gate C ก่อนนำไปใช้ในการวิจัยเชิงปฏิบัติการในชั้นเรียน (CAR) จริง
 - **สถาปัตยกรรมระบบเป้าหมาย (แนวทาง C):** พัฒนาด้วย Python 3.12, FastAPI, OpenAI Agents SDK for Python และ Responses API
 - **โมเดลที่กำหนด:** ใช้งานหลักด้วย `gpt-6.1-sol` (reasoning effort: `medium`) โดยใช้ `gpt-6-astra` เฉพาะการทดสอบ Benchmark 9 สถานการณ์ก่อนล็อกโมเดล
 - **3 Human Approval Gates:**
@@ -133,7 +133,7 @@ $$\text{Draft} \longrightarrow \text{Review} \longrightarrow \text{Refine} \long
   2. *Gate B:* อนุมัติการล็อกโมเดลจริงหลังจากการทดสอบ Benchmark
   3. *Gate C:* อนุมัติการใช้งานในชั้นเรียนหลังผ่านการพิจารณาจริยธรรมและยืนยันกำหนดการ
 - **Hard Technical Constraints:**
-  - Session Isolation 20 ผู้ใช้พร้อมกันโดยไม่มีข้อมูลรั่วไหลข้ามเซสชัน
+  - Session Isolation 20 ผู้ใช้พร้อมกันโดยไม่มีข้อมูลรั่วไหลข้ามเซสชัน (ผ่านการทดสอบสมบูรณ์)
   - เครื่องมืออ่านหลักฐาน (Evidence Tool) ทำงานแบบ Read-only จาก Case Bank ที่กำหนดล่วงหน้าเท่านั้น
   - ห้ามเปิดใช้งาน Web Search, Shell, Computer Use หรือคำสั่งควบคุมฮาร์ดแวร์จริง
   - ห้ามเก็บข้อมูลระบุตัวบุคคล (PII) และห้ามเปิดเผย API Key ออกสู่ Client, Log, หรือ Git
@@ -170,3 +170,6 @@ $$\text{Draft} \longrightarrow \text{Review} \longrightarrow \text{Refine} \long
 - **25 ตุลาคม 2569 (Task 4 Guarded Agent Runtime):** สร้าง Agent Factory, Agent Runtime, Input PII Checkers, Early Root Cause Guardrails, Hardware Safety Rules, Safe Incident Recording และ Offline Fake Model Test Harness (ผ่านการทดสอบรวม 37 รายการ)
 - **25 ตุลาคม 2569 (Task 5 Persistence & Privacy-Safe Audit):** สร้าง Database Schema (WAL Mode), SQLAlchemy Models, Repositories, Alembic Migrations, AuditRecorder สแนปช็อตค่าแฮช Prompt/Case และการรับประกัน Zero Secret Leakage ในระดับไบนารีไบต์ (ผ่านการทดสอบรวม 42 รายการ)
 - **25 ตุลาคม 2569 (Task 6 Evaluation Harness & Model Gate):** สร้าง Evaluation Dataset 9 สถานการณ์ (F1–F3, T1–T3, C1–C3), Automated Scorer (เกณฑ์ 10 ข้อและเกณฑ์วิกฤต 4 ข้อ), CLI Runner, Artifacts Generator (Transcripts, Checklist, Manifest, Summary) และรายงาน Gate B ใน `09_AI_MODEL_BENCHMARK_AND_LOCK.md` (ผ่านการทดสอบรวม 48 รายการ, Benchmark 9/9 ผ่าน 100%)
+- **25 ตุลาคม 2569 (Task 7 Classroom Web & 20-Session Concurrency):** สร้าง FastAPI Web Application (`/student`, `/instructor`), Client Interface สไตล์ Modern Dark UI, Server-level AI Denial (HTTP 403 ในโหมด Baseline/Post/Transfer), Instructor Emergency Stop, Teacher Override และผ่านการทดสอบ 20-Session Concurrency Isolated (ผ่านการทดสอบรวม 55 รายการ)
+- **25 ตุลาคม 2569 (Task 8 Research Data Export & Release Verifier):** สร้าง DataExporter 3 Profiles (`research-analysis`, `expert-review`, `audit-private`), ตรวจสอบ SHA-256 Checksums, สร้างพจนานุกรมข้อมูล `DATA_DICTIONARY.md`, สคริปต์ Clean-room Release Verifier `verify_release.py` (ผ่านการทดสอบรวม 58 รายการ)
+- **25 ตุลาคม 2569 (Task 9 Deployment Runbook & Final Test Report):** จัดทำคู่มือปฏิบัติการในห้องเรียน `CLASSROOM_RUNBOOK.md`, รายงานผลการทดสอบเชิงประจักษ์ `10_AI_AGENT_TEST_DEPLOY_REPORT.md`, อัปเดต `README.md` และสรุปผลการทดสอบทั้งหมดพร้อมส่งมอบเพื่อใช้เขียนรายงานวิจัย 5 บท

@@ -45,9 +45,32 @@ cd ai_persona_agent
 .venv/bin/pip install -e ".[dev]"
 ```
 
-### 3.3 การรันชุดทดสอบ (Focused Tests)
+### 3.3 การรันชุดทดสอบ (Full Test Suite)
 ```bash
-.venv/bin/pytest tests/test_bootstrap.py -v
+# รันชุดทดสอบทั้งหมด 58 รายการ
+.venv/bin/pytest tests/ -v
+
+# รันการทดสอบ Benchmark 9 สถานการณ์มาตรฐาน
+.venv/bin/python scripts/run_eval.py
+
+# ตรวจสอบความถูกต้องของ Release Package (Clean-room Audit)
+.venv/bin/python scripts/verify_release.py
+```
+
+### 3.4 การรันเซิร์ฟเวอร์เว็บแอปพลิเคชัน
+```bash
+# เริ่มต้นเซิร์ฟเวอร์
+.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+
+# เข้าใช้งานในบราวเซอร์:
+# - หน้าจอผู้เรียน: http://127.0.0.1:8000/student
+# - หน้าจอควบคุมผู้สอน: http://127.0.0.1:8000/instructor
+```
+
+### 3.5 การส่งออกข้อมูลวิจัย (Research Data Export)
+```bash
+# ส่งออกข้อมูลสำหรับวิเคราะห์ทางสถิติ (ตัด PII ออกโดยอัตโนมัติ)
+.venv/bin/python scripts/export_research_data.py --profile research-analysis
 ```
 
 ---
@@ -61,11 +84,25 @@ ai_persona_agent/
 ├── .env.example                # Safe environment template
 ├── .venv/                      # Local virtual environment (gitignored)
 ├── app/                        # Application source code
-│   └── __init__.py
-├── prompts/                    # Versioned system & persona prompts
-├── cases/                      # Pre-defined simulation cases & evidence allowlist
+│   ├── agent_factory.py        # Agent builder
+│   ├── agent_runtime.py        # Core execution loop & tool calling
+│   ├── case_bank.py            # Case bank & evidence retrieval
+│   ├── config_loader.py        # Versioned prompt loader
+│   ├── database.py             # SQLite WAL engine
+│   ├── domain.py               # Domain contracts & schemas
+│   ├── exports.py              # Research export engine (3 profiles)
+│   ├── guardrails.py           # PII and safety guardrail checks
+│   ├── main.py                 # FastAPI web & API entrypoint
+│   ├── models.py               # SQLAlchemy ORM models
+│   ├── repository.py           # Data access repositories
+│   ├── router.py               # Deterministic persona router
+│   ├── settings.py             # Application settings
+│   └── web/                    # Static CSS, JS and Jinja2 templates
+├── prompts/                    # Versioned system & persona prompts (v1.0)
+├── cases/                      # Pre-defined simulation cases (v1.0)
 ├── evals/                      # 9 benchmark evaluation scenarios
-├── data/                       # Local SQLite database & export storage (gitignored)
-└── tests/                      # Unit & integration tests
-    └── test_bootstrap.py
+├── scripts/                    # CLI scripts (run_eval, export, verify)
+├── doc/                        # Runbook & Data dictionary
+├── data/                       # Local SQLite database (gitignored)
+└── tests/                      # 58 comprehensive unit & integration tests
 ```
