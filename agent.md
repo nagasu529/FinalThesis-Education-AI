@@ -125,7 +125,7 @@ $$\text{Draft} \longrightarrow \text{Review} \longrightarrow \text{Refine} \long
 
 ## 8. เกตและข้อกำหนดการพัฒนาระบบ AI Agent (AI-Agent Gates)
 
-- **สถานะปัจจุบัน:** ผ่าน Gate A (อนุมัติสถาปัตยกรรมและแผนพัฒนา) ดำเนินการ Task 1 (Safe Bootstrap), Task 2 (Domain Contracts & Versioned Prompts), Task 3 (Case Bank & Deterministic Router) และ Task 4 (Guarded Agent Runtime) สำเร็จแล้วในระดับ Offline Core; ยังคงอยู่ภายใต้ Gate B (ห้ามใช้ Live API โดยไม่ผ่าน Benchmark) และ Gate C (ห้ามใช้ในชั้นเรียนก่อนผ่านจริยธรรม)
+- **สถานะปัจจุบัน:** ผ่าน Gate A (อนุมัติสถาปัตยกรรมและแผนพัฒนา) ดำเนินการ Task 1 (Safe Bootstrap), Task 2 (Domain Contracts & Versioned Prompts), Task 3 (Case Bank & Deterministic Router), Task 4 (Guarded Agent Runtime) และ Task 5 (Database & Privacy-Safe Persistence) สำเร็จแล้วในระดับ Offline Core; ยังคงอยู่ภายใต้ Gate B (ห้ามใช้ Live API โดยไม่ผ่าน Benchmark) และ Gate C (ห้ามใช้ในชั้นเรียนก่อนผ่านจริยธรรม)
 - **สถาปัตยกรรมระบบเป้าหมาย (แนวทาง C):** พัฒนาด้วย Python 3.12, FastAPI, OpenAI Agents SDK for Python และ Responses API
 - **โมเดลที่กำหนด:** ใช้งานหลักด้วย `gpt-6.1-sol` (reasoning effort: `medium`) โดยใช้ `gpt-6-astra` เฉพาะการทดสอบ Benchmark 9 สถานการณ์ก่อนล็อกโมเดล
 - **3 Human Approval Gates:**
@@ -168,3 +168,4 @@ $$\text{Draft} \longrightarrow \text{Review} \longrightarrow \text{Refine} \long
 - **25 ตุลาคม 2569 (Task 1 & Task 2 Implementation):** ทำการ Bootstrap โครงสร้างความปลอดภัย `ai_persona_agent` (Task 1) และสร้าง Domain Contracts, Versioned Prompts v1.0 พร้อมระบบ Cryptographic SHA-256 Hashing (Task 2) ตามระเบียบวิธีวิจัยแบบ TDD (ผ่านการทดสอบ 17 รายการ, ไม่มี Secret รั่วไหล, คงค่า SHA-256 ของ Locked Baseline v1.0 เหมือนเดิม 100%)
 - **25 ตุลาคม 2569 (Task 3 Case Bank & Router):** สร้างคลังกรณีจำลอง 3 เรื่อง (No Display/RAM, DHCP/IP, DNS/Gateway) ระบบดึงหลักฐานจำกัดสิทธิ์ (Read-only Allowlist) และ Deterministic Persona Router จัดสรรบทบาทตาม Rubric 6 มิติและ Teacher Override โดยไม่เรียก LLM (ผ่านการทดสอบรวม 28 รายการ)
 - **25 ตุลาคม 2569 (Task 4 Guarded Agent Runtime):** สร้าง Agent Factory, Agent Runtime, Input PII Checkers, Early Root Cause Guardrails, Hardware Safety Rules, Safe Incident Recording และ Offline Fake Model Test Harness (ผ่านการทดสอบรวม 37 รายการ)
+- **25 ตุลาคม 2569 (Task 5 Persistence & Privacy-Safe Audit):** สร้าง Database Schema (WAL Mode), SQLAlchemy Models, Repositories, Alembic Migrations, AuditRecorder สแนปช็อตค่าแฮช Prompt/Case และการรับประกัน Zero Secret Leakage ในระดับไบนารีไบต์ (ผ่านการทดสอบรวม 42 รายการ)

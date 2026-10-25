@@ -114,3 +114,28 @@ class CaseBank:
                 f"Evidence '{evidence_id}' is not permitted or does not exist for case '{case_id}'"
             )
         return case.allowed_evidence[evidence_id]
+
+    def list_cases(self) -> dict[str, CaseDefinition]:
+        """Discover and load all registered cases in the cases directory."""
+        cases = {}
+        for file_path in sorted(self.cases_dir.glob("*_v*.json")):
+            # extract case_id and version: e.g. no_display_ram_v1.0.json
+            stem = file_path.stem
+            if "_v" in stem:
+                parts = stem.split("_v")
+                case_id = parts[0]
+                version = "v" + parts[1]
+                try:
+                    cases[case_id] = self.get_case(case_id, version)
+                except Exception:
+                    continue
+        return cases
+
+    def get_case_hash(self, case_id: str, version: str = "v1.0") -> str:
+        """Calculate SHA-256 hash of the case file content."""
+        import hashlib
+        file_path = self.cases_dir / f"{case_id}_{version}.json"
+        if not file_path.is_file():
+            raise CaseNotFoundError(f"Case '{case_id}' version '{version}' not found")
+        content = file_path.read_text(encoding="utf-8")
+        return hashlib.sha256(content.encode("utf-8")).hexdigest()

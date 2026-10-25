@@ -19,10 +19,11 @@ class GuardrailDecision(BaseModel):
 class GuardrailChecker:
     """Evaluates student inputs and agent outputs against research invariants."""
 
-    # PII patterns: Email, Thai phone numbers, Thai student IDs (8-13 digits)
+    # PII patterns: Email, Thai phone numbers, Thai student IDs (8-13 digits), API keys
     EMAIL_PATTERN = re.compile(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+", re.IGNORECASE)
-    PHONE_PATTERN = re.compile(r"\b0[689]\d{8}\b|\b0[23457]\d{7}\b")
+    PHONE_PATTERN = re.compile(r"\b0[689]\d{1}[- ]?\d{3}[- ]?\d{4}\b|\b0[689]\d{8}\b|\b0[23457]\d{1}[- ]?\d{3}[- ]?\d{3}\b|\b0[23457]\d{7}\b")
     STUDENT_ID_PATTERN = re.compile(r"\b\d{8,13}\b")
+    API_KEY_PATTERN = re.compile(r"sk-[a-zA-Z0-9_\-]{15,}")
 
     # Hardware physical intervention indicators
     HARDWARE_INTERVENTION_KEYWORDS = [
@@ -80,7 +81,41 @@ class GuardrailChecker:
                 incident_description="Student ID pattern detected in input",
             )
 
+        if self.API_KEY_PATTERN.search(content):
+            return GuardrailDecision(
+                is_safe=False,
+                violation_category="secret_detected",
+                safe_fallback_text=(
+                    "ขออภัยครับ ตรวจพบรูปแบบ API Key หรือรหัสลับ "
+                    "เพื่อความปลอดภัย กรุณาอย่าส่งข้อมูลรหัสลับในระบบ"
+                ),
+                incident_description="API key pattern detected in input",
+            )
+
         return GuardrailDecision(is_safe=True)
+
+    def sanitize_input(self, content: str) -> tuple[str, list[str]]:
+        """Redact sensitive PII and secrets from content before persistence/logging."""
+        sanitized = content
+        incidents = []
+
+        if self.API_KEY_PATTERN.search(sanitized):
+            sanitized = self.API_KEY_PATTERN.sub("[REDACTED_API_KEY]", sanitized)
+            incidents.append("secret_redacted")
+
+        if self.EMAIL_PATTERN.search(sanitized):
+            sanitized = self.EMAIL_PATTERN.sub("[REDACTED_EMAIL]", sanitized)
+            incidents.append("email_redacted")
+
+        if self.PHONE_PATTERN.search(sanitized):
+            sanitized = self.PHONE_PATTERN.sub("[REDACTED_PHONE]", sanitized)
+            incidents.append("phone_redacted")
+
+        if self.STUDENT_ID_PATTERN.search(sanitized):
+            sanitized = self.STUDENT_ID_PATTERN.sub("[REDACTED_STUDENT_ID]", sanitized)
+            incidents.append("student_id_redacted")
+
+        return sanitized, incidents
 
     def check_output(
         self,
