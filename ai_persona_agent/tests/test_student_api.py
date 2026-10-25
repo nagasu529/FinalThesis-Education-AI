@@ -16,6 +16,13 @@ def client():
     return TestClient(app)
 
 
+def test_student_page_renders_html(client):
+    res = client.get("/student")
+    assert res.status_code == 200
+    assert "text/html" in res.headers["content-type"]
+    assert "AI Persona Classroom Simulator" in res.text
+
+
 def test_student_session_start_and_learning_chat_allowed(client):
     # Start session in learning mode
     res = client.post(

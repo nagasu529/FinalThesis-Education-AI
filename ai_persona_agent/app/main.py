@@ -218,9 +218,9 @@ def root_redirect():
 @app.get("/student", response_class=HTMLResponse)
 def student_page(request: Request):
     return templates.TemplateResponse(
-        "student.html",
-        {
-            "request": request,
+        request=request,
+        name="student.html",
+        context={
             "session_id": "",
             "ai_allowed": True,
             "persona_title": "รอการจัดสรรบทบาท",
@@ -237,9 +237,9 @@ def instructor_page(request: Request):
         session_repo = SessionRepository(db)
         sessions = session_repo.list_all_sessions()
         return templates.TemplateResponse(
-            "instructor.html",
-            {
-                "request": request,
+            request=request,
+            name="instructor.html",
+            context={
                 "sessions": sessions,
                 "active_activity": active_activity,
             },

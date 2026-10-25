@@ -17,6 +17,13 @@ def client():
     return TestClient(app)
 
 
+def test_instructor_page_renders_html(client):
+    res = client.get("/instructor")
+    assert res.status_code == 200
+    assert "text/html" in res.headers["content-type"]
+    assert "Instructor Dashboard" in res.text
+
+
 def test_instructor_endpoints_require_authorization(client):
     res = client.get("/api/instructor/sessions")
     assert res.status_code == 401
