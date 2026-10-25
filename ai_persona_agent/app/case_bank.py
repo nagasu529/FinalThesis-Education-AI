@@ -54,13 +54,21 @@ class CaseBank:
 
     def get_case(self, case_id: str, version: str = "v1.0") -> CaseDefinition:
         """Load and return full case definition."""
-        cache_key = f"{case_id}_{version}"
+        if "_v" in case_id:
+            parts = case_id.split("_v")
+            clean_case_id = parts[0]
+            clean_version = "v" + parts[1]
+        else:
+            clean_case_id = case_id
+            clean_version = version
+
+        cache_key = f"{clean_case_id}_{clean_version}"
         if cache_key in self._cache:
             return self._cache[cache_key]
 
-        file_path = self.cases_dir / f"{case_id}_{version}.json"
+        file_path = self.cases_dir / f"{clean_case_id}_{clean_version}.json"
         if not file_path.is_file():
-            raise CaseNotFoundError(f"Case '{case_id}' version '{version}' not found at {file_path}")
+            raise CaseNotFoundError(f"Case '{clean_case_id}' version '{clean_version}' not found at {file_path}")
 
         try:
             data = json.loads(file_path.read_text(encoding="utf-8"))
@@ -134,8 +142,16 @@ class CaseBank:
     def get_case_hash(self, case_id: str, version: str = "v1.0") -> str:
         """Calculate SHA-256 hash of the case file content."""
         import hashlib
-        file_path = self.cases_dir / f"{case_id}_{version}.json"
+        if "_v" in case_id:
+            parts = case_id.split("_v")
+            clean_case_id = parts[0]
+            clean_version = "v" + parts[1]
+        else:
+            clean_case_id = case_id
+            clean_version = version
+
+        file_path = self.cases_dir / f"{clean_case_id}_{clean_version}.json"
         if not file_path.is_file():
-            raise CaseNotFoundError(f"Case '{case_id}' version '{version}' not found")
+            raise CaseNotFoundError(f"Case '{clean_case_id}' version '{clean_version}' not found")
         content = file_path.read_text(encoding="utf-8")
         return hashlib.sha256(content.encode("utf-8")).hexdigest()

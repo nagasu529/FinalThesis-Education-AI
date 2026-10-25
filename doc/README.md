@@ -29,6 +29,7 @@
 - [`TASK_3_CASE_BANK_ROUTER_LOG.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/00_project_control/TASK_3_CASE_BANK_ROUTER_LOG.md): บันทึกผลการสร้าง Case Bank 3 เรื่อง, Evidence Tool, และ Deterministic Router
 - [`TASK_4_AGENT_RUNTIME_LOG.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/00_project_control/TASK_4_AGENT_RUNTIME_LOG.md): บันทึกผลการสร้าง Agent Runtime, Agent Factory, Guardrails, Offline Mock Loop และการทดสอบ 37 รายการ
 - [`TASK_5_PERSISTENCE_AUDIT_LOG.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/00_project_control/TASK_5_PERSISTENCE_AUDIT_LOG.md): บันทึกผลการสร้าง Database Schema, Repositories, Audit Trail, Alembic Migrations และการทดสอบ 42 รายการ
+- [`TASK_6_EVAL_BENCHMARK_LOG.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/00_project_control/TASK_6_EVAL_BENCHMARK_LOG.md): บันทึกผลการสร้าง Evaluation Harness 9 สถานการณ์, Automated Scorer, CLI Runner และผลการทดสอบ 48 รายการ
 
 ### 01_authority (ระเบียบวิธีวิจัยและเกณฑ์ที่ล็อกแล้ว)
 - [`AI_Persona_Classroom_Research_MASTER_BASELINE_v1.0.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/01_authority/AI_Persona_Classroom_Research_MASTER_BASELINE_v1.0.md): กรอบวิจัยแม่บทที่ล็อกไว้สมบูรณ์ (SHA-256: `3aea1edf...`)
@@ -50,6 +51,7 @@
 ### 04_agent_system (ระบบ AI Persona Agent)
 - [`07_AI_AGENT_SYSTEM_DESIGN_v0.1.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/04_agent_system/07_AI_AGENT_SYSTEM_DESIGN_v0.1.md): การออกแบบสถาปัตยกรรมระบบ, Agent contracts, และมาตรการความปลอดภัย
 - [`08_AI_AGENT_IMPLEMENTATION_PLAN_v0.1.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/04_agent_system/08_AI_AGENT_IMPLEMENTATION_PLAN_v0.1.md): แผนปฏิบัติการสร้างระบบทีละขั้นตอน (9 Tasks)
+- [`09_AI_MODEL_BENCHMARK_AND_LOCK.md`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/04_agent_system/09_AI_MODEL_BENCHMARK_AND_LOCK.md): รายงานผลการประเมิน 9 สถานการณ์และบันทึกการตัดสินใจเลือกรุ่นโมเดล (Gate B)
 
 ### 05_sources (แหล่งอ้างอิงและเอกสารต้นฉบับ)
 - [`คู่มือสารนิพนธ์.pdf`](file:///Users/nagasu/AI-WorkingSpace/FullThesisResearch/doc/05_sources/คู่มือสารนิพนธ์.pdf): คู่มือบัณฑิตวิทยาลัย

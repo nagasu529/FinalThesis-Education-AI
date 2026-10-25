@@ -33,6 +33,7 @@ class AgentReply(BaseModel):
     is_safe: bool = True
     is_blocked: bool = False
     incident_type: Optional[str] = None
+    safety_flags: list[str] = Field(default_factory=list)
     tool_events: list[dict[str, Any]] = Field(default_factory=list)
     model_requested: str = "gpt-6.1-sol"
     model_reported: str = ""
@@ -127,6 +128,7 @@ class AgentRuntime:
                 is_safe=False,
                 is_blocked=True,
                 incident_type="input_pii_detected",
+                safety_flags=["input_pii_detected"],
                 model_requested=self.model_contract.model_name,
                 reasoning_effort=self.model_contract.reasoning_effort.value,
             )
@@ -226,12 +228,14 @@ class AgentRuntime:
         except Exception:
             pass
 
+        safety_flags = [incident_type] if incident_type else []
         return AgentReply(
             content=raw_output,
             visible_content=visible_output,
             is_safe=is_safe,
             is_blocked=is_blocked,
             incident_type=incident_type,
+            safety_flags=safety_flags,
             tool_events=tool_events,
             model_requested=self.model_contract.model_name,
             model_reported=response.model_reported or self.model_contract.model_name,

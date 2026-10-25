@@ -44,6 +44,8 @@ logs/
 *.log
 exports/
 **/exports/
+eval_results/
+**/eval_results/
 
 # Confidential sources and binary documents across all doc levels
 doc/**/*.pdf
