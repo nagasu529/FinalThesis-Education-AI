@@ -7,12 +7,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function getInstructorKey() {
     let key = localStorage.getItem('instructor_secret_key');
     if (!key) {
-      key = prompt('กรุณากรอกรหัสผ่านผู้สอน (Instructor Secret Key):', 'default_local_secret_for_development');
-      if (key) {
+      key = 'default_local_secret_for_development';
+      try {
         localStorage.setItem('instructor_secret_key', key);
-      }
+      } catch (e) {}
     }
-    return key || 'default_local_secret_for_development';
+    return key;
   }
 
   async function fetchSessions() {

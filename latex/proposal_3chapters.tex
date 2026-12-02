@@ -1,0 +1,72 @@
+\documentclass[12pt,a4paper]{report}
+\input{preamble.tex}
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% ปกใน / หน้าแสดงข้อมูลโครงการ (สำหรับส่งอาจารย์ที่ปรึกษาตรวจ 3 บท)
+% ------------------------------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{1.0cm}
+    
+    {\Huge \bfseries เค้าโครงการวิจัยในชั้นเรียน (บทที่ 1–3)\par}
+    \vspace{0.8cm}
+    {\LARGE \bfseries (Classroom Action Research Proposal - Chapters 1–3)\par}
+    
+    \vspace{2.0cm}
+    {\LARGE \bfseries การพัฒนาทักษะการวิเคราะห์และแก้ปัญหาฮาร์ดแวร์คอมพิวเตอร์และระบบเครือข่ายของนักศึกษาชั้นปีที่สอง สาขาคอมพิวเตอร์ศึกษา โดยใช้ตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท\par}
+    
+    \vspace{1.0cm}
+    {\large Developing Computer Hardware and Network Troubleshooting Skills of Second-Year Education Students Using Role-Specified Pedagogical AI Personas\par}
+    
+    \vfill
+    
+    {\Large \bfseries ฉบับเสนออาจารย์ที่ปรึกษาวิทยานิพนธ์\par}
+    \vspace{0.4cm}
+    {\large รายวิชา ED 28203 ฮาร์ดแวร์คอมพิวเตอร์ ระบบปฏิบัติการและเครือข่าย\par}
+    {\large หลักสูตรครุศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์ศึกษา\par}
+    {\large คณะครุศาสตร์ มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา\par}
+    \vspace{0.6cm}
+    {\large ภาคการศึกษาที่ 1 ปีการศึกษา 2569\par}
+    \vspace{0.8cm}
+    {\large \textbf{ผู้วิจัย:} กิตติ เชี่ยวชาญ (Kitti Chiewchan)\par}
+    {\large \textbf{อาจารย์ที่ปรึกษา:} อาจารย์ ดร.ธนภัทร จันทร์เจริญ (Dr. Tanaput Chancharoen)\par}
+    
+    \vspace{1.0cm}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% ส่วนสารบัญ
+% ------------------------------------------------------------------------------
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoftables
+\newpage
+\listoffigures
+\newpage
+
+% ------------------------------------------------------------------------------
+% เนื้อหา 3 บท
+% ------------------------------------------------------------------------------
+\pagenumbering{arabic}
+
+\input{chapters/chapter1.tex}
+\newpage
+
+\input{chapters/chapter2.tex}
+\newpage
+
+\input{chapters/chapter3.tex}
+\newpage
+
+% ------------------------------------------------------------------------------
+% บรรณานุกรม (Bibliography)
+% ------------------------------------------------------------------------------
+\addcontentsline{toc}{chapter}{บรรณานุกรม}
+\nocite{*}
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

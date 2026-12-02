@@ -1,0 +1,43 @@
+\chapter*{ภาคผนวก ค\\ แผนการจัดการเรียนรู้ APT Model และชุดกรณีศึกษาจำลองปัญหา}
+\addcontentsline{toc}{chapter}{ภาคผนวก ค: แผนการจัดการเรียนรู้ APT Model และชุดกรณีศึกษาจำลองปัญหา}
+
+\vspace{0.8cm}
+\section*{1. โครงสร้างแผนการจัดการเรียนรู้ APT Model (5 แผน รวม 10 ชั่วโมง)}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{lp{4.5cm}p{4.5cm}c}
+\toprule
+\textbf{ครั้งที่} & \textbf{ระยะและหัวข้อ} & \textbf{กรณีปัญหาและกิจกรรม} & \textbf{การใช้ AI} \\
+\midrule
+1 (2 ชม.) & \textbf{Assess (ก่อนวงจร)} & ภาระงานประเมินพื้นฐาน (Baseline Task) & ไม่ใช้ AI \\
+2 (2 ชม.) & \textbf{Practice 1 (วงจรที่ 1)} & กรณีศึกษา CS-01: No Display / RAM Contact & ใช้ AI 3 บทบาท \\
+3 (2 ชม.) & \textbf{Practice 2 (วงจรที่ 1 ต่อ 2)} & กรณีศึกษา CS-02: DHCP Failure / APIPA & ใช้ AI 3 บทบาท \\
+4 (2 ชม.) & \textbf{Practice 3 (วงจรที่ 2)} & กรณีศึกษา CS-03: Gateway Misconfiguration & ใช้ AI 3 บทบาท \\
+5 (2 ชม.) & \textbf{Transfer \& Test (หลังวงจร)} & แบบวัดหลังเรียน และโจทย์ใหม่ (Far Transfer Task) & ไม่ใช้ AI \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{0.6cm}
+\section*{2. รายละเอียดชุดกรณีศึกษาจำลองปัญหา 3 กรณี}
+\begin{enumerate}
+    \item \textbf{กรณีศึกษา CS-01: ปัญหาเปิดเครื่องติดแต่ไม่ขึ้นภาพ (No Display / RAM Oxidation)}\\
+    \textit{อาการที่สังเกตได้:} พัดลมซีพียูหมุน ไฟสถานะพาวเวอร์ติด แต่หน้าจอดำสนิท ไม่มีเสียงสัญญาณ Beep Code\\
+    \textit{ลำดับหลักฐานที่ให้:} ผู้เรียนต้องตรวจเช็คสายสัญญาณภาพ สายไฟจอ จากนั้นเปิดฝาเคสตรวจแรมและฝุ่นละออง\\
+    \textit{สาเหตุที่แท้จริง:} จุดสัมผัสทองแดงของ RAM สกปรก/เกิดออกไซด์ ต้องถอดมาทำความสะอาดด้วยยางลบและใส่กลับช่องให้สนิท\\
+    \textit{ข้อควรระวังความปลอดภัย:} ถอดปลั๊กไฟและสัมผัสเคสเพื่อคายประจุไฟฟ้าสถิต (ESD Prevention) ก่อนจับชิ้นส่วน
+
+    \vspace{0.4cm}
+    \item \textbf{กรณีศึกษา CS-02: ปัญหาเชื่อมต่อเครือข่ายไม่ได้ (DHCP Failure / APIPA 169.254.x.x)}\\
+    \textit{อาการที่สังเกตได้:} ไอคอนเน็ตเวิร์กขึ้นตกใจสีเหลือง เปิดเว็บเบราว์เซอร์ไม่ได้ทั้งภายในและภายนอก\\
+    \textit{ลำดับหลักฐานที่ให้:} คำสั่ง \texttt{ipconfig /all} แสดงค่า \texttt{IPv4 Address: 169.254.120.45}, ไฟสถานะพอร์ตแลนติดปกติ\\
+    \textit{สาเหตุที่แท้จริง:} เครื่องไม่ได้รับ IP จาก DHCP Server เกิดสถานะ APIPA ทำให้สื่อสารข้ามเครือข่ายไม่ได้\\
+    \textit{แนวทางแก้ไข:} ตรวจสอบการเปิดใช้งาน DHCP Service, รันคำสั่ง \texttt{ipconfig /release} และ \texttt{ipconfig /renew}
+
+    \vspace{0.4cm}
+    \item \textbf{กรณีศึกษา CS-03: ปัญหาเข้าเว็บไซต์ภายนอกไม่ได้ (DNS / Default Gateway Failure)}\\
+    \textit{อาการที่สังเกตได้:} เข้าเว็บผ่านชื่อโดเมนไม่ได้ เช่น \texttt{www.google.com} ไม่แสดงผล แต่แชร์ไฟล์ในเครื่องข้างเคียงได้\\
+    \textit{ลำดับหลักฐานที่ให้:} รัน \texttt{ping 127.0.0.1} และ \texttt{ping 192.168.1.1} สำเร็จ แต่ \texttt{ping 8.8.8.8} ไม่สำเร็จ\\
+    \textit{สาเหตุที่แท้จริง:} ค่า Default Gateway กำหนดผิดพลาด หรือ DNS Server ตอบสนองช้า\\
+    \textit{แนวทางแก้ไข:} กำหนดค่า Default Gateway ให้ถูกต้องตรงกับ Router และตั้งค่า DNS สำรอง
+\end{enumerate}
