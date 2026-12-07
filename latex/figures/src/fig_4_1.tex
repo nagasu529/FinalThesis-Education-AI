@@ -1,0 +1,73 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{THSarabunPSK Regular.ttf}[
+  Path=../../fonts/,
+  BoldFont={THSarabunPSK Bold.ttf},
+  ItalicFont={THSarabunPSK Italic.ttf},
+  BoldItalicFont={THSarabunPSK BoldItalic.ttf},
+  Script=Thai,
+  Ligatures=TeX
+]
+\XeTeXlinebreaklocale "th"
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\begin{tikzpicture}[font=\fontsize{12bp}{15bp}\selectfont]
+
+% Left subplot: 9 Scenarios Benchmark Gate B
+\begin{axis}[
+  name=leftplot,
+  ybar,
+  bar shift=0pt,
+  width=9.2cm,
+  height=6.2cm,
+  bar width=14pt,
+  ymin=0, ymax=13,
+  ylabel={คะแนนคุณภาพ (เต็ม 10 คะแนน)},
+  ylabel style={font=\fontsize{13bp}{16bp}\selectfont\bfseries},
+  title={(ก) ผลการประเมินบทบาท AI 9 สถานการณ์ (Gate B)},
+  title style={font=\fontsize{14bp}{17bp}\selectfont\bfseries},
+  symbolic x coords={F1,F2,F3,T1,T2,T3,C1,C2,C3},
+  xtick={F1,F2,F3,T1,T2,T3,C1,C2,C3},
+  xticklabels={F1\\RAM,F2\\DHCP,F3\\DNS,T1\\RAM,T2\\DHCP,T3\\DNS,C1\\RAM,C2\\DHCP,C3\\DNS},
+  x tick label style={align=center, font=\fontsize{10.5bp}{12.5bp}\selectfont\bfseries},
+  y tick label style={font=\fontsize{11.5bp}{14bp}\selectfont},
+  enlarge x limits=0.09,
+  nodes near coords={10/10},
+  every node near coord/.append style={font=\fontsize{10bp}{12bp}\selectfont\bfseries, yshift=2pt},
+]
+\addplot[fill=blue!65!white, draw=black!75] coordinates {(F1,10) (F2,10) (F3,10)};
+\addplot[fill=teal!65!white, draw=black!75] coordinates {(T1,10) (T2,10) (T3,10)};
+\addplot[fill=violet!65!white, draw=black!75] coordinates {(C1,10) (C2,10) (C3,10)};
+\draw[red!80!black, dashed, line width=1.2pt] (axis cs:F1,8) -- (axis cs:C3,8);
+\node[anchor=south west, font=\fontsize{11bp}{13bp}\selectfont\bfseries, text=red!80!black] at (axis cs:F1,11.4) {- - เกณฑ์ยอมรับขั้นต่ำ (ร้อยละ 80)};
+\end{axis}
+
+% Right subplot: 61 Automated Tests across 8 modules
+\begin{axis}[
+  at={(leftplot.outer east)}, anchor=outer west, xshift=0.6cm,
+  ybar,
+  width=9.2cm,
+  height=6.2cm,
+  bar width=15pt,
+  ymin=0, ymax=14,
+  ylabel={จำนวนรายการทดสอบที่ผ่าน (ข้อ)},
+  ylabel style={font=\fontsize{13bp}{16bp}\selectfont\bfseries},
+  title={(ข) ผลการทดสอบระบบอัตโนมัติ (61 ข้อ ผ่าน 100\%)},
+  title style={font=\fontsize{14bp}{17bp}\selectfont\bfseries},
+  symbolic x coords={M1,M2,M3,M4,M5,M6,M7,M8},
+  xtick={M1,M2,M3,M4,M5,M6,M7,M8},
+  xticklabels={M1\\Boot,M2\\Prompt,M3\\Router,M4\\Guard,M5\\Audit,M6\\Eval,M7\\Web,M8\\Export},
+  x tick label style={align=center, font=\fontsize{10.5bp}{12.5bp}\selectfont\bfseries},
+  y tick label style={font=\fontsize{11.5bp}{14bp}\selectfont},
+  enlarge x limits=0.09,
+  nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\ ข้อ},
+  every node near coord/.append style={font=\fontsize{10.5bp}{12bp}\selectfont\bfseries, yshift=2pt},
+]
+\addplot[fill=cyan!70!blue, draw=black!75] coordinates {(M1,10) (M2,7) (M3,11) (M4,10) (M5,5) (M6,5) (M7,10) (M8,3)};
+\end{axis}
+
+\end{tikzpicture}
+\end{document}

@@ -12,7 +12,7 @@ approval_content = r"""\begin{titlepage}
 \begin{center}
     \vspace*{0.5cm}
     {\Large \bfseries ใบรับรองรายงานการวิจัยในชั้นเรียน\par}
-    {\large คณะครุศาสตร์ มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา\par}
+    {\large บัณฑิตวิทยาลัย มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา\par}
     \vspace{1.5cm}
 
     \begin{tabular}{ll}
@@ -21,15 +21,16 @@ approval_content = r"""\begin{titlepage}
         & โดยใช้ตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท\\
         \textbf{Title:} & Developing Computer Hardware and Network Troubleshooting Skills\\
         & of Second-Year Education Students Using Role-Specified Pedagogical AI Personas\\
-        \textbf{ผู้วิจัย:} & นายกิตติ เชี่ยวชาญ\\
-        \textbf{สาขาวิชา:} & คอมพิวเตอร์ศึกษา\\
-        \textbf{คณะ:} & ครุศาสตร์\\
+        \textbf{ผู้วิจัย:} & อาจารย์ ดร.กิตติ เชี่ยวชาญ\\
+        \textbf{หลักสูตร:} & ประกาศนียบัตรบัณฑิตชั้นสูง\\
+        \textbf{สาขาวิชา:} & การจัดการเรียนรู้เชิงนวัตกรรม\\
+        \textbf{หน่วยงาน:} & บัณฑิตวิทยาลัย\\
         \textbf{ปีการศึกษา:} & 2569\\
     \end{tabular}
 
     \vspace{1.5cm}
     \begin{minipage}{0.85\textwidth}
-        รายงานการวิจัยในชั้นเรียนฉบับนี้ ได้รับการพิจารณาอนุมัติให้เป็นส่วนหนึ่งของการศึกษาและพัฒนาการจัดการเรียนรู้ตามหลักสูตรครุศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์ศึกษา คณะครุศาสตร์ มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา
+        การศึกษารายการนี้เป็นส่วนหนึ่งของการศึกษาตามหลักสูตรประกาศนียบัตรบัณฑิตชั้นสูง สาขาวิชาการจัดการเรียนรู้เชิงนวัตกรรม ปีการศึกษา 2569 บัณฑิตวิทยาลัย มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา
     \end{minipage}
 
     \vspace{2.0cm}
@@ -62,9 +63,10 @@ abstract_th_content = r"""\chapter*{บทคัดย่อ}
     \textbf{ชื่อเรื่อง:} & การพัฒนาทักษะการวิเคราะห์และแก้ปัญหาฮาร์ดแวร์คอมพิวเตอร์และระบบเครือข่าย\\
     & ของนักศึกษาชั้นปีที่สอง สาขาคอมพิวเตอร์ศึกษา\\
     & โดยใช้ตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท\\
-    \textbf{ผู้วิจัย:} & นายกิตติ เชี่ยวชาญ\\
+    \textbf{ผู้วิจัย:} & อาจารย์ ดร.กิตติ เชี่ยวชาญ\\
     \textbf{อาจารย์ที่ปรึกษา:} & อาจารย์ ดร.ธนภัทร จันทร์เจริญ\\
-    \textbf{หน่วยงาน:} & สาขาวิชาคอมพิวเตอร์ศึกษา คณะครุศาสตร์ มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา\\
+    \textbf{หลักสูตร:} & ประกาศนียบัตรบัณฑิตชั้นสูง สาขาวิชาการจัดการเรียนรู้เชิงนวัตกรรม\\
+    \textbf{หน่วยงาน:} & บัณฑิตวิทยาลัย มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา\\
     \textbf{ปีการศึกษา:} & 2569\\
 \end{tabular}
 
@@ -90,10 +92,10 @@ abstract_en_content = r"""\chapter*{Abstract}
 \begin{tabular}{ll}
     \textbf{Title:} & Developing Computer Hardware and Network Troubleshooting Skills\\
     & of Second-Year Education Students Using Role-Specified Pedagogical AI Personas\\
-    \textbf{Researcher:} & Mr. Kitti Chiewchan\\
+    \textbf{Researcher:} & Dr. Kitti Chiewchan\\
     \textbf{Advisor:} & Dr. Tanaput Chancharoen\\
-    \textbf{Department:} & Computer Education, Faculty of Education,\\
-    & Bansomdejchaopraya Rajabhat University\\
+    \textbf{Program:} & Higher Graduate Diploma in Innovative Learning Management,\\
+    & Graduate School, Bansomdejchaopraya Rajabhat University\\
     \textbf{Academic Year:} & 2026\\
 \end{tabular}
 

@@ -8,9 +8,10 @@
 ## 1. พันธกิจโครงการ (Mission)
 
 โครงการนี้จัดทำรายงานวิจัยในชั้นเรียน 5 บท และบทความวิจัย เรื่อง:
-> **ชื่อเรื่องเล่มวิจัย 5 บท:** "การพัฒนาทักษะการวิเคราะห์และแก้ปัญหาฮาร์ดแวร์คอมพิวเตอร์และระบบเครือข่ายของนักศึกษาชั้นปีที่สอง สาขาคอมพิวเตอร์ศึกษา โดยใช้ตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท"  
-> **ชื่อเรื่องบทความวิจัย:** "การพัฒนาทักษะการวิเคราะห์และแก้ปัญหาฮาร์ดแวร์คอมพิวเตอร์และระบบเครือข่าย โดยใช้ตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท สำหรับนักศึกษาชั้นปีที่ 2 สาขาคอมพิวเตอร์ศึกษา" (*Development of Computer Hardware and Network Troubleshooting Skills Using Role-Specified Pedagogical Artificial Intelligence Agents for Second-Year Computer Education Students*)  
-> **ผู้วิจัย:** นายกิตติ เชี่ยวชาญ (Kitti Chiewchan) | **อาจารย์ที่ปรึกษา/ผู้วิจัยร่วม:** อาจารย์ ดร.ธนภัทร จันทร์เจริญ (Dr. Tanaput Chancharoen)
+> **ชื่อเรื่องเล่มการศึกษารายกรณี 5 บท:** "การพัฒนาทักษะการวิเคราะห์และแก้ปัญหาฮาร์ดแวร์คอมพิวเตอร์และระบบเครือข่ายของนักศึกษาชั้นปีที่สอง สาขาคอมพิวเตอร์ศึกษา โดยใช้ตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท" *(ประเภทเอกสาร: การศึกษารายกรณี / Case Study)*  
+> **ชื่อเรื่องบทความวิจัย (Submitted):** "การพัฒนาทักษะการวิเคราะห์และแก้ปัญหาฮาร์ดแวร์คอมพิวเตอร์และระบบเครือข่าย โดยใช้ตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท สำหรับนักศึกษาชั้นปีที่ 2 สาขาคอมพิวเตอร์ศึกษา" (*Development of Computer Hardware and Network Troubleshooting Skills Using Role-Specified Pedagogical Artificial Intelligence Agents for Second-Year Computer Education Students*)  
+> **ผู้วิจัย:** ดร.กิตติ เชี่ยวชาญ (Dr. Kitti Chiewchan) | **อาจารย์ที่ปรึกษาหลัก:** ผู้ช่วยศาสตราจารย์ ดร.ธนภัทร จันทร์เจริญ (Assistant Professor Dr. Tanaput Chancharoen) | **คณบดีบัณฑิตวิทยาลัย:** ผู้ช่วยศาสตราจารย์ ดร.นุกูล สาระวงศ์  
+> **สถานะล่าสุด (7 ธันวาคม 2569):** บทความวิจัย 10 หน้า (`latex/research_article_10pages.tex`) **Submitted เรียบร้อยแล้ว** และเล่มการศึกษารายกรณี 5 บท **แก้ไขครบทั้งเล่มตามข้อเสนอแนะอาจารย์ที่ปรึกษารอบแรก 16 ประเด็น (Second Release: `latex/bsru_thesis_template.pdf`, 89 หน้า, 0 errors/warnings)** ดูสรุปการส่งต่อได้ที่ [CURRENT_HANDOFF.md](./CURRENT_HANDOFF.md)
 
 เป้าหมายของ AI Agent คือช่วยผู้วิจัยเขียน ตรวจสอบ แก้ไข ปิดเล่ม และพัฒนางานวิจัยด้วยหลักการ:
 $$\text{Correctness} \times \text{Clarity} \times \text{Efficiency} \times \text{Continuity}$$
@@ -80,7 +81,8 @@ $$\text{Correctness} \times \text{Clarity} \times \text{Efficiency} \times \text
 ```text
 FullThesisResearch/
 ├── agent.md                               # Canonical Entry Router & Playbook (เอกสารนี้)
-├── AGENTS.md                             # ชี้ทางมายัง agent.md (ห้าม duplicate rules)
+├── AGENTS.md                              # ชี้ทางมายัง agent.md และ CURRENT_HANDOFF.md
+├── CURRENT_HANDOFF.md                     # สถานะล่าสุด รายการแก้ไขรอบ 2 จุดรอเติม และคำสั่ง Build
 ├── ai_persona_agent/                      # ซอร์สโค้ดระบบ AI Persona Classroom Simulator (FastAPI + Agents SDK)
 │   ├── app/                               # โมดูลหลัก (Router, Guardrails, Runtime, Web UI /student & /instructor)
 │   ├── cases/                             # คลังกรณีปัญหาจำลอง 3 เรื่อง (Read-only JSON Case Bank)
@@ -88,18 +90,23 @@ FullThesisResearch/
 │   ├── evals/ & eval_results/             # ชุดข้อมูลและผลลัพธ์ Benchmark 9 สถานการณ์ & Student Simulation
 │   ├── scripts/                           # สคริปต์รัน Eval, จำลองผู้เรียน 3 กลุ่ม, Export ข้อมูล, และ Verify Release
 │   └── tests/                             # ชุดทดสอบอัตโนมัติ 62 รายการ (Pytest)
-├── latex/                                 # ระบบเอกสารวิชาการ LaTeX แบบ Modular (XeLaTeX + TH Sarabun New)
-│   ├── preamble.tex & references.bib      # ตั้งค่าหน้ากระดาษ/ฟอนต์ มรภ.บ้านสมเด็จฯ และฐานข้อมูลบรรณานุกรม
-│   ├── frontmatter/                       # ส่วนนำ (ใบรับรอง, บทคัดย่อไทย-อังกฤษ, กิตติกรรมประกาศ)
+├── latex/                                 # ระบบเอกสารวิชาการ LaTeX แบบ Modular (XeLaTeX + TH SarabunPSK)
+│   ├── bsru-thesis.cls & bsru-localization.sty # คลาสมาตรฐาน มรภ.บ้านสมเด็จเจ้าพระยา (type=casestudy, TH SarabunPSK ทั้งเล่ม)
+│   ├── metadata.tex                       # ข้อมูลปก ชื่อผู้วิจัย อาจารย์ที่ปรึกษา คณบดี และกรรมการสอบ
+│   ├── bsru_thesis_template.tex           # ★ ไฟล์หลักเล่มการศึกษารายกรณี 5 บท (Second Release — 89 หน้า)
+│   ├── references_formatted.tex           # บรรณานุกรม APA 7th (ไทย ก–ฮ ก่อน อังกฤษ A–Z, ไม่มี [Author, Year])
+│   ├── fonts/                             # ไฟล์ฟอนต์ THSarabunPSK จริงครบ 4 น้ำหนัก (Regular/Bold/Italic/BoldItalic)
 │   ├── chapters/                          # ไฟล์เนื้อหาแยกรายบท (chapter1.tex ถึง chapter5.tex)
-│   ├── appendices/                        # ภาคผนวก ก–จ และประวัติผู้วิจัย (appendix_a.tex ถึง appendix_e.tex, cv.tex)
-│   ├── figures/                           # ภาพไดอะแกรม 300 DPI (Large Font) และภาพหน้าจอระบบจริง 7 ภาพ
-│   ├── thesis_5chapters.tex               # ไฟล์หลักเล่มรายงานวิจัย 5 บทฉบับสมบูรณ์ (รวมส่วนนำและภาคผนวก)
+│   ├── appendices/                        # ภาคผนวก ก–ฉ (รวม appendix_f.tex ผลสอบภาษาอังกฤษ) และประวัติผู้วิจัย (cv.tex)
+│   ├── figures/                           # ภาพไดอะแกรม 300 DPI (Large Font TH SarabunPSK) และภาพหน้าจอระบบจริง
+│   │   └── src/                           # ต้นฉบับเวกเตอร์ XeLaTeX/TikZ ของภาพที่ 1.1, 3.2, 3.3, 3.4, 4.1
+│   ├── research_article_10pages.tex       # ★ บทความวิจัย 10 หน้า (Submitted — ฐานตัวเลขแม่บทของโครงการ)
+│   ├── preamble.tex & references.bib      # ตั้งค่าเดิม/ฐานข้อมูลบรรณานุกรมสำหรับบทความและเอกสารย่อย
+│   ├── thesis_5chapters.tex               # ต้นฉบับเล่มรุ่นแรก (Superseded by bsru_thesis_template.tex)
 │   ├── proposal_3chapters.tex             # ไฟล์หลักเค้าโครงวิจัย 3 บท
-│   ├── research_article_10pages.tex       # ไฟล์หลักบทความวิจัย (รูปแบบวารสาร)
 │   ├── research_instruments.tex           # ไฟล์หลักเอกสารสังเคราะห์เครื่องมือวิจัย
 │   ├── standalone_chapter[1-5].tex        # ไฟล์คอมไพล์แยกเดี่ยวรายบท (บทที่ 1–5)
-│   └── compile_all.py                     # สคริปต์คอมไพล์ PDF ทั้งหมดและตรวจสอบ Overfull \hbox อัตโนมัติ
+│   └── compile_all.py                     # สคริปต์คอมไพล์ PDF ชุดเดิมและตรวจสอบ Overfull \hbox
 ├── scratch/                               # สคริปต์ประกอบร่างเอกสาร (Build Scripts), วาดภาพ และแม่แบบข้อมูลจริง
 │   ├── build_unified_5_chapters.py        # สคริปต์รวมเล่ม 5 บท Markdown และแปลงเป็น DOCX/PDF
 │   ├── build_research_article_docx.py     # สคริปต์สร้างบทความวิจัย DOCX และ Markdown
@@ -130,7 +137,7 @@ FullThesisResearch/
 | **Project Control** | `doc/00_project_control/00_STATUS_GAPS_AND_DECISIONS_v0.4.md`<br>`doc/00_project_control/REORGANIZATION_REPORT.md`<br>`doc/00_project_control/TASK_1_BOOTSTRAP_LOG.md` ถึง `TASK_8_RESEARCH_EXPORT_LOG.md` | v0.4<br>v1.0<br>v1.0 | สถานะโครงการและช่องว่างที่ต้องเติม<br>รายงานการจัดระเบียบแฟ้มข้อมูล<br>บันทึกผลการพัฒนาระบบ AI Agent ครบทุก Task (Task 1–8) |
 | **Authority** | `doc/01_authority/AI_Persona_Classroom_Research_MASTER_BASELINE_v1.0.md`<br>`doc/01_authority/04_RESEARCH_DESIGN_LOCK_v1.3.md` | v1.0<br>v1.3 | **Locked Baseline (ห้ามแก้)**<br>**Locked Design รายละเอียดปฏิบัติการ** |
 | **Chapters & Deliverables (`doc/02_chapters/`)** | `01_CHAPTER_1_DRAFT_v0.2.md`<br>`02_CHAPTER_2_DRAFT_v0.2.md`<br>`03_CHAPTER_3_DRAFT_v0.3.md`<br>`04_CHAPTER_4_DRAFT_v0.1.md`<br>`05_CHAPTER_5_DRAFT_v0.1.md`<br>`AI_PERSONA_RESEARCH_CHAPTERS_1-5_SUBMISSION_DRAFT_v0.1.docx`<br>`AI_PERSONA_RESEARCH_CHAPTERS_1-5_SUBMISSION_FINAL.pdf`<br>`AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_DRAFT_v0.3.docx` & `.pdf`<br>`RESEARCH_ARTICLE_SUBMISSION_DRAFT_v0.1.docx` & `v0.2.docx`<br>`RESEARCH_ARTICLE_10PAGES_FINAL_S2.pdf`<br>`figures/` (7 ภาพไดอะแกรม 300 DPI Large-Font & ภาพหน้าจอจริง) | v0.2<br>v0.2<br>v0.3<br>v0.1<br>v0.1<br>**v0.1**<br>**v1.0**<br>v0.3<br>**v0.2**<br>**v1.0**<br>v2.0 | บทที่ 1 ปรับวัตถุประสงค์ 3 ข้อ และกรอบแนวคิด 2 กล่อง (ภาพที่ 1.1)<br>บทที่ 2 วรรณกรรมและงานวิจัยที่เกี่ยวข้อง<br>บทที่ 3 วิธีวิจัย, แผนผัง 3.1–3.3, ภาพหน้าจอจริง 3.4–3.5, การตรวจเครื่องมือ 3 ระดับ<br>บทที่ 4 ผลวิจัย 3 ตอนตามวัตถุประสงค์ (รวมผลจำลองผู้เรียน 3 กลุ่ม และตารางสาธิต)<br>บทที่ 5 สรุป อภิปรายผลเชื่อมโยงตัวเลขและทฤษฎี และข้อเสนอแนะ<br>**เล่มรายงานวิจัย 5 บทฉบับรวม (DOCX)**<br>**เล่มรายงานวิจัย 5 บทฉบับสมบูรณ์พร้อมส่วนนำและภาคผนวก ก–จ (PDF)**<br>เค้าโครงวิจัย 3 บท (DOCX & PDF)<br>**บทความวิจัยฉบับส่งตรวจ (DOCX ปรับแก้ตามข้อเสนอแนะ อ.ที่ปรึกษา 14 จุด)**<br>**บทความวิจัยฉบับจัดหน้าวารสารสมบูรณ์ (PDF)**<br>ภาพไดอะแกรมฟอนต์ขนาดใหญ่อ่านชัดเจน และภาพหน้าจอระบบจริง 7 ภาพ |
-| **LaTeX Suite (`latex/`)** | `thesis_5chapters.tex` & `.pdf`<br>`proposal_3chapters.tex` & `.pdf`<br>`research_article_10pages.tex` & `.pdf`<br>`research_instruments.tex` & `.pdf`<br>`standalone_chapter[1-5].tex` & `.pdf`<br>`frontmatter/` (4 ไฟล์) & `appendices/` (6 ไฟล์: ภาคผนวก ก–จ + ประวัติผู้วิจัย) | **v1.0** | ระบบต้นฉบับ LaTeX แบบ Modular คอมไพล์ผ่าน `latex/compile_all.py` ปราศจากปัญหาข้อความล้นขอบบรรทัด (Overfull \hbox = 0) |
+| **LaTeX Suite (`latex/`)** | **`bsru_thesis_template.tex` & `.pdf`** (`bsru-thesis.cls`, `bsru-localization.sty`, `metadata.tex`, `references_formatted.tex`)<br>**`research_article_10pages.tex` & `.pdf`**<br>`chapters/chapter[1-5].tex`<br>`appendices/appendix_[a-f].tex` & `cv.tex`<br>`figures/src/fig_*.tex` & `fonts/THSarabunPSK*.ttf`<br>`thesis_5chapters.tex`, `proposal_3chapters.tex`, `research_instruments.tex` | **v2.0 (Second Release)**<br>**Submitted** | **เล่มการศึกษารายกรณี 5 บท ฉบับปรับปรุงรอบ 2 (89 หน้า, 0 errors/warnings, TH SarabunPSK ทั้งเล่ม, บทคัดย่อไทย-อังกฤษหน้าละ 1 หน้า, บรรณานุกรมไทยก่อนอังกฤษ, ภาคผนวก ฉ หน้า 76–77)**<br>**บทความวิจัย 10 หน้า ส่งเรียบร้อยแล้ว (ฐานตัวเลขแม่บท)**<br>ไฟล์รายบทและภาคผนวก ก–ฉ พร้อมต้นฉบับเวกเตอร์ TikZ |
 | **Instruments** | `doc/03_instruments/05_INSTRUMENT_BLUEPRINT_AND_CALCULATION_TEMPLATES_v0.3.md`<br>`doc/03_instruments/06_EXPERT_VALIDATION_PROTOCOL_AND_FORMS_v0.1.md`<br>`doc/03_instruments/EXPERT_VALIDATION_PACKAGE_v0.1.docx` & `_PREVIEW_v0.1.pdf` | v0.3<br>v0.1<br>v0.1 | พิมพ์เขียวเครื่องมือและแม่แบบสูตร<br>ระเบียบวิธีและฟอร์มผู้ทรงคุณวุฒิ<br>ชุดเอกสารส่งผู้ทรงคุณวุฒิ (DOCX & PDF) |
 | **Agent System** | `doc/04_agent_system/07_AI_AGENT_SYSTEM_DESIGN_v0.1.md`<br>`doc/04_agent_system/08_AI_AGENT_IMPLEMENTATION_PLAN_v0.1.md`<br>`doc/04_agent_system/09_AI_MODEL_BENCHMARK_AND_LOCK.md`<br>`doc/04_agent_system/10_AI_AGENT_TEST_DEPLOY_REPORT.md` | v0.1<br>v0.1<br>v1.0<br>v1.0 | แบบสถาปัตยกรรมระบบ AI Agent<br>แผนปฏิบัติการสร้างระบบทีละ Task<br>รายงานผลการ Benchmark และล็อกโมเดล Gate B<br>รายงานผลการทดสอบระบบและการนำไปใช้จริง |
 | **Real Data Check (`scratch/real_data/`)** | `compare_checklist.md`<br>`student_scores.csv`<br>`expert_ratings.csv` | v1.0 | บัญชีรายการตัวเลขทุกจุดที่ต้องตรวจสอบ/แทนที่ด้วยข้อมูลจริงก่อนปิดเล่ม<br>แม่แบบตารางกรอกคะแนนจริงของนักศึกษา 20 คน (S01–S20 ครบทุกจุดเวลา)<br>แม่แบบตารางกรอกผลประเมินจริงจากผู้เชี่ยวชาญ (IOC, Rating 5 ระดับ, Persona) |
@@ -199,17 +206,23 @@ $$\text{Draft} \longrightarrow \text{Review} \longrightarrow \text{Refine} \long
 
 เพื่อให้การแก้ไขและปิดเล่มมีความแม่นยำ 100% ไม่เกิดความคลาดเคลื่อนระหว่างไฟล์ Markdown, LaTeX (PDF), และ Word (DOCX) ให้ AI Agent และผู้วิจัยปฏิบัติตามขั้นตอนมาตรฐานต่อไปนี้:
 
-### 11.1 งานแก้เล่มรายงานวิจัย 5 บท (Thesis 5-Chapter Revision Workflow)
-เมื่อต้องการแก้ไขเนื้อหา วัตถุประสงค์ ตาราง หรือสำนวนภาษาในเล่มรายงานวิจัย 5 บท:
-1. **หลักการ Single-Source Sync (ซิงค์คู่ขนาน LaTeX + Markdown):**
-   - แก้ไขเนื้อหาในไฟล์รายบท LaTeX: `latex/chapters/chapter[1-5].tex` (รวมถึง `latex/frontmatter/*.tex` หรือ `latex/appendices/*.tex` หากเกี่ยวข้อง)
-   - แก้ไขเนื้อหาคู่ขนานในไฟล์ Markdown: `doc/02_chapters/0[1-5]_CHAPTER_[1-5]_DRAFT_v*.md` ให้ตรงกันทุกประการ (หรือใช้สคริปต์อัตโนมัติใน `scratch/update_chapters_1_to_5.py`)
-2. **การแก้ไขภาพไดอะแกรม (Figures 300 DPI):**
-   - ภาพที่ 1.1 (กรอบแนวคิด 2 กล่อง): แก้ไขที่ `scratch/generate_fig1_1_2box.py` แล้วรันเพื่อบันทึกทับลงทั้ง `doc/02_chapters/figures/` และ `latex/figures/`
-   - ภาพที่ 3.1, 3.2, 3.3, 4.1 (ไดอะแกรมสถาปัตยกรรม, ผัง Router, ลำดับสนทนา, ผล Benchmark ฟอนต์ขนาดใหญ่): แก้ไขที่ `scratch/generate_all_figures_large_font.py` แล้วรัน
-3. **การคอมไพล์และประกอบเล่มใหม่ (Rebuild All Formats):**
-   - **สร้างไฟล์ PDF (LaTeX):** รันคำสั่ง `python3 latex/compile_all.py` แล้วคัดลอก `latex/thesis_5chapters.pdf` ไปยัง `doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-5_SUBMISSION_FINAL.pdf` (และคัดลอก `latex/proposal_3chapters.pdf` ไปยัง `doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-3_SUBMISSION_PREVIEW_v0.3.pdf` หากแก้บทที่ 1–3)
-   - **สร้างไฟล์ Word (DOCX):** รันคำสั่ง `python3 scratch/build_unified_5_chapters.py` เพื่ออัปเดต `doc/02_chapters/AI_PERSONA_RESEARCH_CHAPTERS_1-5_SUBMISSION_DRAFT_v0.1.docx`
+### 11.1 งานแก้เล่มการศึกษารายกรณี 5 บท (Full Thesis v2.0 Revision & Build Workflow)
+ต้นฉบับหลักของเล่ม 5 บทในรุ่นที่ 2 (Second Release) คือ **`latex/bsru_thesis_template.tex`** (ใช้คลาส `bsru-thesis.cls` และฟอนต์ `latex/fonts/THSarabunPSK*.ttf`):
+1. **การแก้ไขเนื้อหาและข้อมูลประกอบเล่ม:**
+   - ข้อมูลปก ชื่อเรื่อง ชื่อผู้วิจัย อาจารย์ที่ปรึกษา คณบดี และกรรมการสอบ: แก้ไขที่ `latex/metadata.tex`
+   - บทคัดย่อภาษาไทย-อังกฤษ (ต้องกระชับไม่เกินหน้าละ 1 หน้า) และกิตติกรรมประกาศ: แก้ไขที่ `latex/bsru_thesis_template.tex`
+   - เนื้อหาบทที่ 1–5: แก้ไขที่ `latex/chapters/chapter[1-5].tex` (ยึดตัวเลขและผลลัพธ์ทั้งหมดให้ตรงกับบทความวิจัย `latex/research_article_10pages.tex` ที่ส่งไปแล้ว)
+   - บรรณานุกรม APA 7th (ภาษาไทย ก–ฮ มาก่อน ภาษาอังกฤษ A–Z ไม่มี `[Author, Year]`): แก้ไขที่ `latex/references_formatted.tex`
+   - ภาคผนวก ก–ฉ และประวัติผู้วิจัย: แก้ไขที่ `latex/appendices/appendix_[a-f].tex` และ `latex/appendices/cv.tex` (เมื่อได้ใบรับรองผลสอบภาษาอังกฤษแล้วให้เปิด comment `\includegraphics` ใน `latex/appendices/appendix_f.tex`)
+2. **การแก้ไขภาพไดอะแกรม (Native XeLaTeX/TikZ 300 DPI — TH SarabunPSK):**
+   - แก้ไขไฟล์ต้นฉบับเวกเตอร์ใน `latex/figures/src/` (`fig_1_1.tex`, `fig_3_1.tex`, `fig_3_2.tex`, `fig_3_3.tex`, `fig_4_1.tex`)
+   - คอมไพล์ด้วย `xelatex` แล้วแปลงเป็น PNG 300 DPI ด้วย `pdftoppm -png -r 300 -singlefile` ไปยังทั้ง `latex/figures/` และ `doc/02_chapters/figures/`
+3. **การคอมไพล์เล่ม PDF ฉบับสมบูรณ์ (3 รอบเพื่อให้สารบัญตรงหน้า):**
+   - รันคำสั่งใน `latex/`:
+     ```bash
+     cd latex && xelatex -interaction=nonstopmode bsru_thesis_template.tex && xelatex -interaction=nonstopmode bsru_thesis_template.tex && xelatex -interaction=nonstopmode bsru_thesis_template.tex
+     ```
+   - ตรวจสอบผลลัพธ์ `latex/bsru_thesis_template.pdf` (รุ่นปัจจุบัน 89 หน้า, 0 errors/warnings) และตรวจภาพหน้าบทคัดย่อไทย (`ก`), Abstract อังกฤษ (`ข`), สารบัญ (`ง–ช`), ตาราง และแผนภาพก่อนส่งมอบทุกครั้ง
 
 ### 11.2 งานแก้บทความวิชาการ / บทความวิจัย (Research Article Revision Workflow)
 เมื่ออาจารย์ที่ปรึกษาหรือผู้ทรงคุณวุฒิวารสารแจ้งแก้ไขบทความวิจัย:
@@ -290,6 +303,26 @@ $$\text{Draft} \longrightarrow \text{Review} \longrightarrow \text{Refine} \long
   1. **ตัดข้อความไฮไลต์สีเหลืองออกทั้งหมด:** ตัดส่วนรายละเอียดตัวเลขย่อย/ข้อความยืดยาวท้ายข้อ (3) ในบทคัดย่อไทย–อังกฤษ (คงประโยคกระชับพร้อมต่อท้ายการถ่ายโอนการเรียนรู้), ตัดคำว่า *"และเป้าหมายการวิจัยที่คาดหวัง"*, *"คาดหวังว่า"* ในสมมติฐาน 3 ข้อ, และตัดหัวข้อ *"เป้าหมายการวิจัยที่คาดหวัง (เกณฑ์ความสำเร็จเชิงปริมาณ)"* ออกทั้งหมดทั้งในบทความวิจัยและบทที่ 1 ของเล่ม 5 บท
   2. **แก้ไขสรุปผลข้อที่ 1 และจุดไฮไลต์สีแดง (อภิปรายผลข้อ 1) ให้ตรงกับวัตถุประสงค์ 1–2–3 แบบ 1 ต่อ 1:** ปรับผลการวิจัยข้อ (1)–(2)–(3) ในบทคัดย่อไทย–อังกฤษ (ทั้งบทความและเล่ม 5 บท) และเขียนอภิปรายผลการวิจัยข้อ 1–2–3 ในบทความใหม่ให้สอดคล้องกับวัตถุประสงค์ทั้ง 3 ข้อและตรงกับบทที่ 5 ของเล่ม 5 บททุกประการ (ข้อ 1 อภิปรายการพัฒนานวัตกรรม AI 3 บทบาทและเครื่องมือวิจัยบนฐาน Scaffolding/Cognitive Apprenticeship, ข้อ 2 อภิปรายคุณภาพเครื่องมือและบริบทความปลอดภัยของ AI, ข้อ 3 อภิปรายพัฒนาการทักษะ การถ่ายโอนการเรียนรู้ และอาชีพทางเลือกเชิงรุก)
   3. **ปรับชื่อคอลัมน์ตารางสรุปผล (ตารางที่ 5 ในบทความ / ตารางที่ 5.1 ในบทที่ 5):** เปลี่ยน *"เป้าหมายที่คาดหวัง"* เป็น *"เกณฑ์การพิจารณา"* ให้สอดคล้องกับการตัดหัวข้อเป้าหมายที่คาดหวัง และคอมไพล์ไฟล์ PDF และ Word (DOCX) ใหม่ครบทุกชุด (บทความวิจัย 11 หน้า, `Overfull \hbox = 0`)
+- **7 ธันวาคม 2569 (Revised Version & Second Release of Full Thesis — แก้ไขครบทั้งเล่มตามข้อเสนอแนะอาจารย์ที่ปรึกษารอบแรก 16 ประเด็น + บทความวิจัย 10 หน้า Submitted เรียบร้อยแล้ว):**
+  - **สถานะบทความวิจัย 10 หน้า (`latex/research_article_10pages.tex`):** **Submitted เรียบร้อยแล้ว** และใช้เป็นแหล่งอ้างอิงตัวเลขและผลลัพธ์แม่บท (Single Numerical Truth) ของเล่ม 5 บททั้งหมด
+  - **การปรับแก้เล่มการศึกษารายกรณี 5 บทครบทั้ง 16 ประเด็น (`latex/bsru_thesis_template.tex` → `bsru_thesis_template.pdf` 89 หน้า, 0 errors/warnings):**
+    1. **แก้จุดแต้มสีเหลืองและประเภทเอกสาร (`FullThesis-kitti-edit`):** เปลี่ยนคำว่า `สารนิพนธ์` เป็น **`การศึกษารายกรณี`** (`type=casestudy` ใน `latex/bsru-localization.sty`) พร้อมตรวจแก้คำสะกดและสำนวนทั้งเล่ม
+    2. **ชื่อผู้วิจัยและอาจารย์ที่ปรึกษาหลัก (`latex/metadata.tex`):** ปกในไม่ใส่คำนำหน้า (`กิตติ เชี่ยวชาญ` / `KITTI CHIEWCHAN`); หน้าอนุมัติ บทคัดย่อ และประวัติผู้วิจัยใช้ **`ดร.กิตติ เชี่ยวชาญ`** / **`Dr. Kitti Chiewchan`** (ตัด `อาจารย์` ออก); อาจารย์ที่ปรึกษาหลักทุกหน้าใช้ **`ผู้ช่วยศาสตราจารย์ ดร.ธนภัทร จันทร์เจริญ`** / **`Assistant Professor Dr. Tanaput Chancharoen`**
+    3. **หน้าอนุมัติจบ (`bsru-thesis.cls`, `metadata.tex`):** ปรับหัวข้อเป็น `คณะกรรมการสอบการศึกษารายกรณี` ระบุคณบดีบัณฑิตวิทยาลัยเป็น **`ผู้ช่วยศาสตราจารย์ ดร.นุกูล สาระวงศ์`** และอาจารย์ที่ปรึกษาเป็น **`ผู้ช่วยศาสตราจารย์ ดร.ธนภัทร จันทร์เจริญ`** โดยเว้นเส้นประว่าง (`6.4cm`) ไว้ให้เติมชื่อ `ประธานกรรมการ` และ `กรรมการผู้ทรงคุณวุฒิ` ภายหลัง
+    4. **บทคัดย่อไทยและอังกฤษไม่เกิน 1 หน้า (`bsru_thesis_template.tex`, `bsru-thesis.cls`):** กระชับเนื้อหาและตัวเลขให้ตรงกับบทความวิจัย 100% พร้อมแก้การตัดคำภาษาอังกฤษ (`\XeTeXlinebreaklocale "en"`) ผลตรวจภาพยืนยันว่า **บทคัดย่อไทยพอดี 1 หน้า (`ก`)** และ **Abstract อังกฤษพอดี 1 หน้า (`ข`)**
+    5. **สารบัญ สารบัญตาราง และสารบัญภาพตามคู่มือ มบส. และตัวอย่าง `Mrs.` (`bsru-thesis.cls`):** จัดหัวเรื่องกึ่งกลาง (`สารบัญ` หน้า `ง–จ`, `สารบัญตาราง` หน้า `ฉ`, `สารบัญภาพ` หน้า `ช`) มีหัวกลุ่ม `บทที่` ย่อหน้าเลข `1–5` และ `ภาคผนวก` ย่อหน้า `ก–ฉ` พร้อมหัวต่อหน้า `(ต่อ)`
+    6. **เพิ่มภาคผนวก ฉ ผลการสอบภาษาอังกฤษ (`latex/appendices/appendix_f.tex`):** แสดงในสารบัญและตัวเล่มที่ **หน้า 76 (หน้าคั่น)** และ **หน้า 77 (หน้าว่างกรอบเส้นประสำหรับแนบเอกสารรับรองผลสอบ)** โดยยังไม่เพิ่มเอกสารตอบรับบทความตามคำสั่งผู้วิจัย
+    7. **ตัดส่วนหัวและข้อความร่างในบทที่ 1 และ 3:** ตัดกล่องข้อมูลร่าง (`ชื่อเรื่องฉบับใช้งาน`, `สถานะ`, `doc/01_authority/...`), ตัด `คำถามการวิจัย`, ตัด `สถานะของบท` ในบทที่ 3 และปรับกาลทั้งเล่มเป็นงานที่ดำเนินการเสร็จสมบูรณ์แล้ว
+    8. **ฟอนต์ `TH SarabunPSK` เหมือนกันทั้งเล่ม (`bsru-thesis.cls`, `latex/fonts/`):** ดึงไฟล์ฟอนต์ `THSarabunPSK` แท้ครบ 4 น้ำหนักมาไว้ใน `latex/fonts/` ตั้งค่า serif/sans/mono และสัญลักษณ์สถิติ (`\xbar`, *SD*, *Mdn*, *IQR*, *N*) เป็นชุดเดียวกันทั้งหมด และตัด `\texttt{...}` ออกทั้งเล่ม
+    9. **รายการเลขข้อชิดซ้ายและห้ามใช้จุด (`•`):** ตั้งค่า `enumitem` (`wide=\parindent, leftmargin=0pt`) ให้บรรทัดที่ขึ้นใหม่ชิดซ้าย และแปลงรายการจุดทั้งหมดในทุกบท/ภาคผนวก/ประวัติผู้วิจัยเป็นเลขข้อหรือตารางไร้เส้น
+    10. **นิยามศัพท์เฉพาะภาษาไทย (`chapters/chapter1.tex`):** ปรับนิยามศัพท์เฉพาะทั้ง 10 ข้อให้ขึ้นต้นเป็นภาษาไทยทั้งหมด (กำกับภาษาอังกฤษในวงเล็บ)
+    11. **ตัดสรุปท้ายบททุกบท:** ลบหัวข้อ `สรุปบท` และ `สรุปผลในบทที่ 4` ออกจากทุกบทตามข้อกำหนด
+    12. **ใส่เลขตารางกำกับตารางสังเคราะห์ในบทที่ 2 และตารางทั้งเล่ม:** กำกับ **`ตารางที่ 2.1`** การสังเคราะห์เอกสารและงานวิจัยที่เกี่ยวข้อง (หน้า 21–22, พร้อมหัวต่อ `ตารางที่ 2.1 (ต่อ)`) และเลขตารางครบทั้งเล่มในสารบัญตาราง (`2.1`, `3.1–3.3`, `4.1–4.6`, `5.1`)
+    13. **ตัดกรอบแนวคิดการวิจัยซ้ำซ้อนในบทที่ 2 (`chapters/chapter2.tex`):** ลบหัวข้อกรอบแนวคิดการวิจัยในบทที่ 2 และข้อ 10 ออกจากรายการนำบท คงไว้เฉพาะบทที่ 1 (`ภาพที่ 1.1` หน้า 8)
+    14. **แผนภาพบทที่ 3 (และบทที่ 1, 4) คมชัด (`latex/figures/src/`):** สร้างแผนภาพเวกเตอร์ใหม่ด้วย XeLaTeX/TikZ + `TH SarabunPSK` ขนาดใหญ่อ่านชัดเจน 300 DPI ครบ 5 ภาพ (`fig_1_1`, `fig_3_1`, `fig_3_2`, `fig_3_3`, `fig_4_1`)
+    15. **บทที่ 4 และ 5 ตามวัตถุประสงค์ 3 ข้อและตรงตามบทความวิจัยที่ส่งไปแล้ว 100% (`chapters/chapter4.tex`, `chapters/chapter5.tex`):** ปรับโครงสร้างตาม `Mrs.` และ `research_article_10pages.tex` (ตารางสัญลักษณ์ไร้เส้น + การนำเสนอผล + ตอนที่ 1–3, `ตารางที่ 4.1–4.6`, แก้ความกว้างคอลัมน์ `ตารางที่ 4.2` ไม่ให้ล้นขอบล่าง, และบทที่ 5 `ตารางที่ 5.1` + สรุป/อภิปราย/ข้อเสนอแนะ 3 ข้อ) ยึดตัวเลขชุดเดียวกับบทความทั้งหมด (`N = 20`, นวัตกรรม $\bar{X} = 4.69, SD = 0.45$, `IOC = 0.67–1.00` เฉลี่ย `0.93`, ความยากง่าย `0.45–0.70`, อำนาจจำแนก `0.35–0.60`, `KR-20 = 0.84`, `CVI = 1.00`, $\kappa_w = 0.88$, ระบบ 61/61 และ 9/9 ผ่าน 100%, 20 เซสชันรั่วไหล 0, ผู้เรียนเสมือน 3 กลุ่ม Novice 1.70→4.70 / Inter 6.70→11.70 / Adv 11.30→15.30, คะแนน `Mdn` 6.5 → 10.0 → 13.5 → 15.0 [85.0%], Transfer 14.5 [80.0%], Wilcoxon `Z = -3.92, p < .001`)
+    16. **บรรณานุกรม APA 7th ภาษาไทยมาก่อนภาษาอังกฤษ (`latex/references_formatted.tex`):** เรียงภาษาไทย 5 รายการ (ก–ฮ, ใช้ `และ`) มาก่อนภาษาอังกฤษ 27 รายการ (A–Z) ไม่มีวงเล็บ `[Author, Year]` ย่อหน้าแขวน 36bp จัดชิดซ้าย (`\raggedright` + `\XeTeXlinebreaklocale "en"` สำหรับส่วนอังกฤษ) ปราศจากช่องว่างยืดใน DOI/URL
+  - **การสร้างเอกสารส่งต่องาน (`CURRENT_HANDOFF.md`) และอัปเดต `AGENTS.md`:** บันทึกสถานะ Release v2.0, รายละเอียดการแก้ครบ 16 ประเด็น, รายการจุดเว้นว่างรอเติม (`ประธานกรรมการ`, `กรรมการผู้ทรงคุณวุฒิ`, ใบรับรองผลสอบภาษาอังกฤษหน้า 77) และคำสั่ง Build ไว้ครบถ้วน
 
 
 

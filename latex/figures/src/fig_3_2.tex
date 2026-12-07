@@ -1,0 +1,50 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{THSarabunPSK Regular.ttf}[
+  Path=../../fonts/,
+  BoldFont={THSarabunPSK Bold.ttf},
+  ItalicFont={THSarabunPSK Italic.ttf},
+  BoldItalicFont={THSarabunPSK BoldItalic.ttf},
+  Script=Thai,
+  Ligatures=TeX
+]
+\XeTeXlinebreaklocale "th"
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\fontsize{14bp}{18bp}\selectfont,
+  startbox/.style={rounded corners=6pt, draw=black!70, fill=black!8, line width=1.2pt, align=center, inner sep=8pt, text width=7.2cm, font=\fontsize{15bp}{19bp}\selectfont\bfseries},
+  dec/.style={diamond, aspect=2.3, draw=#1, fill=#1!10, line width=1.2pt, align=center, inner sep=4pt, text width=4.4cm, font=\fontsize{14bp}{17.5bp}\selectfont\bfseries, text=#1!85!black},
+  act/.style={rounded corners=5pt, draw=#1, fill=#1!12, line width=1.2pt, align=center, inner sep=7pt, text width=4.8cm, font=\fontsize{13.5bp}{17bp}\selectfont\bfseries, text=#1!85!black},
+  coach/.style={rounded corners=6pt, draw=violet!75!black, fill=violet!10, line width=1.2pt, align=center, inner sep=8pt, text width=11.0cm, font=\fontsize{14.5bp}{18.5bp}\selectfont\bfseries, text=violet!80!black},
+  arr/.style={-{Stealth[length=3.2mm,width=2.4mm]}, line width=1.3pt, draw=black!75},
+  lbl/.style={fill=white, inner sep=2pt, font=\fontsize{13.5bp}{17bp}\selectfont\bfseries}
+]
+
+\node[startbox] (start) at (0,0) {เริ่มต้นประเมินเพื่อจัดสรรบทบาท (Turn / Session Start)};
+
+\node[dec=orange!80!black, below=0.65cm of start] (d1) {ผู้สอนระบุคำสั่งปรับบทบาท\\(Teacher Override) หรือไม่?};
+\node[act=orange!80!black, right=1.3cm of d1] (a1) {จัดสรรตามคำสั่งผู้สอน\\พร้อมบันทึกเหตุผลลงระบบ\\(Audit Log) ทันที};
+
+\node[dec=blue!75!black, below=0.85cm of d1] (d2) {มิติที่ 1 หรือ 2 $<$ 2 คะแนน?\\(ระบุปัญหา / ตั้งสมมติฐาน)};
+\node[act=blue!75!black, right=1.3cm of d2] (a2) {ผู้ช่วยสอนมโนทัศน์พื้นฐาน\\(Foundation Tutor)\\อธิบาย $\rightarrow$ ยกตัวอย่าง $\rightarrow$ ตรวจเข้าใจ};
+
+\node[dec=teal!75!black, below=0.85cm of d2] (d3) {มิติที่ 3 หรือ 6 $<$ 2 คะแนน?\\(วางแผนตรวจ / ยืนยันผล)};
+\node[act=teal!75!black, right=1.3cm of d3] (a3) {ช่างเทคนิคปฏิบัติการ\\(Technician)\\สังเกต $\rightarrow$ ตรวจเช็ก $\rightarrow$ ทดสอบ $\rightarrow$ ยืนยัน};
+
+\node[coach, below=0.95cm of d3, xshift=1.8cm] (a4) {โค้ชฝึกคิดวิเคราะห์สาเหตุ (Troubleshooting Coach)\\สมมติฐาน $\rightarrow$ หลักฐาน $\rightarrow$ คำถาม $\rightarrow$ ตัดสินใจ\\กระตุ้นการเชื่อมโยงสมมติฐาน หลักฐานเชิงประจักษ์ และการตัดสินใจแก้ปัญหา};
+
+\draw[arr] (start) -- (d1);
+\draw[arr, draw=orange!80!black] (d1.east) -- node[above=2pt, lbl, text=orange!80!black] {ใช่} (a1.west);
+\draw[arr] (d1.south) -- node[lbl] {ไม่ใช่} (d2.north);
+
+\draw[arr, draw=blue!75!black] (d2.east) -- node[above=2pt, lbl, text=blue!75!black] {ใช่} (a2.west);
+\draw[arr] (d2.south) -- node[lbl] {ไม่ใช่} (d3.north);
+
+\draw[arr, draw=teal!75!black] (d3.east) -- node[above=2pt, lbl, text=teal!75!black] {ใช่} (a3.west);
+\draw[arr] (d3.south) -- node[lbl] {ไม่ใช่ (มิติที่ 4--5 $<$ 2 หรือผ่านครบทุกมิติ)} (d3.south |- a4.north);
+
+\end{tikzpicture}
+\end{document}

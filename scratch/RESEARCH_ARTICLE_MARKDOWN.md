@@ -11,7 +11,7 @@
 *2** Educational Management and Innovative Learning Management Program, Graduate School, Bansomdejchaopraya Rajabhat University*  
 
 **Corresponding Author:** กิตติ เชี่ยวชาญ (Kitti Chiewchan)  
-**อีเมล:** kitti.chiewchan@gmail.com  
+**อีเมล:** kitti.ch@bsru.ac.th  
 
 ---
 

@@ -1,0 +1,57 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{THSarabunPSK Regular.ttf}[
+  Path=../../fonts/,
+  BoldFont={THSarabunPSK Bold.ttf},
+  ItalicFont={THSarabunPSK Italic.ttf},
+  BoldItalicFont={THSarabunPSK BoldItalic.ttf},
+  Script=Thai,
+  Ligatures=TeX
+]
+\XeTeXlinebreaklocale "th"
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\fontsize{13.5bp}{17bp}\selectfont,
+  actor/.style={rounded corners=5pt, draw=#1, fill=#1!12, line width=1.2pt, align=center, text width=2.75cm, minimum height=1.25cm, font=\fontsize{14bp}{17.5bp}\selectfont\bfseries, text=#1!85!black},
+  arr/.style={-{Stealth[length=3.0mm,width=2.2mm]}, line width=1.3pt, draw=#1},
+  lbl/.style={fill=white, inner sep=2pt, font=\fontsize{13bp}{16.5bp}\selectfont\bfseries, text=#1}
+]
+
+% Actors across x = 0, 3.5, 7.0, 10.5, 14.0
+\node[actor=blue!75!black] (c1) at (0,0) {นักศึกษา\\(รหัสนามแฝง)};
+\node[actor=darkgray] (c2) at (3.5,0) {API Gateway\\(FastAPI)};
+\node[actor=red!75!black] (c3) at (7.0,0) {ตัวกรองความ\\ปลอดภัยและ PII};
+\node[actor=teal!75!black] (c4) at (10.5,0) {บทบาท AI\\ที่ได้รับจัดสรร};
+\node[actor=violet!75!black] (c5) at (14.0,0) {คลังหลักฐานและ\\ฐานข้อมูล Audit};
+
+% Lifelines
+\foreach \c in {c1,c2,c3,c4,c5} {
+  \draw[dashed, line width=1pt, draw=black!40] (\c.south) -- (\c.south |- 0,-10.8);
+}
+
+% Steps (y from -1.4 down to -10.2)
+\draw[arr=black!85] (0,-1.4) -- node[above=2pt, lbl=black!85] {1. ส่งข้อความสนทนา} (3.5,-1.4);
+
+\draw[arr=red!75!black] (3.5,-2.45) -- node[above=2pt, lbl=red!75!black] {2. ตรวจโหมด (ปิด AI ช่วงสอบ)} (7.0,-2.45);
+
+% Self call at c3
+\draw[arr=red!75!black] (7.0,-3.35) -- ++(0.75,0) -- ++(0,-0.55) -- (7.0,-3.90);
+\node[lbl=red!75!black, anchor=west] at (7.85,-3.62) {3. สกัดข้อมูลส่วนบุคคล (Zero PII) และตรวจภัยไฟฟ้าสถิต};
+
+\draw[arr=teal!75!black] (7.0,-4.75) -- node[above=2pt, lbl=teal!75!black] {4. ส่งบริบทไปยังบทบาท AI} (10.5,-4.75);
+
+\draw[arr=violet!75!black] (10.5,-5.80) -- node[above=2pt, lbl=violet!75!black] {5. ร้องขอผลตรวจกรณีศึกษา} (14.0,-5.80);
+
+\draw[arr=violet!75!black] (14.0,-6.85) -- node[above=2pt, lbl=violet!75!black] {6. ส่งคืนผลตรวจจริง (Read-Only)} (10.5,-6.85);
+
+\draw[arr=teal!75!black] (10.5,-7.90) -- node[above=2pt, lbl=teal!75!black] {7. ตรวจห้ามเฉลยคำตอบตรงและเสริมคำถามนำ} (7.0,-7.90);
+
+\draw[arr=black!80] (7.0,-8.95) -- node[above=2pt, lbl=black!80] {8. บันทึกประวัติสนทนาลง SQLite WAL (แยก Raw และ Visible)} (14.0,-8.95);
+
+\draw[arr=blue!75!black] (7.0,-10.05) -- node[above=2pt, lbl=blue!75!black] {9. แสดงคำแนะนำเชิงเสริมต่อการเรียนรู้แก่นักศึกษา} (0,-10.05);
+
+\end{tikzpicture}
+\end{document}

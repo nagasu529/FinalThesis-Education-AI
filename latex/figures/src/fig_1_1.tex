@@ -1,0 +1,88 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{THSarabunPSK Regular.ttf}[
+  Path=../../fonts/,
+  BoldFont={THSarabunPSK Bold.ttf},
+  ItalicFont={THSarabunPSK Italic.ttf},
+  BoldItalicFont={THSarabunPSK BoldItalic.ttf},
+  Script=Thai,
+  Ligatures=TeX
+]
+\XeTeXlinebreaklocale "th"
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\fontsize{14bp}{18bp}\selectfont,
+  outer/.style={rounded corners=6pt, draw=#1, fill=#1!5, line width=1.2pt, inner sep=8pt},
+  hdr/.style={rounded corners=4pt, draw=#1, fill=#1!16, line width=1pt, align=center, font=\fontsize{15bp}{19bp}\selectfont\bfseries, text=#1!80!black, minimum height=0.85cm},
+  card/.style={rounded corners=4pt, draw=#1!55!white, fill=white, line width=0.8pt, align=left, inner sep=6pt, font=\fontsize{13bp}{16.5bp}\selectfont},
+  banner/.style={rounded corners=4pt, draw=black!35, fill=black!5, line width=0.8pt, align=center, inner sep=6pt, font=\fontsize{13.5bp}{17bp}\selectfont\bfseries},
+  arr/.style={-{Stealth[length=3.5mm,width=2.6mm]}, line width=1.6pt, draw=black!70}
+]
+
+% Left column: Independent Variable
+\node[hdr=blue!70!black, text width=6.2cm] (iv_hdr) at (0,0) {ตัวแปรต้น (Independent Variable)};
+
+\node[card=blue!70!black, text width=6.2cm, below=0.25cm of iv_hdr] (iv1) {%
+  \textbf{\textcolor{blue!70!black}{1. ตัวช่วยการเรียนรู้ AI 3 บทบาท}}\\
+  1) ผู้ช่วยสอนมโนทัศน์พื้นฐาน (Foundation Tutor)\\
+  2) ช่างเทคนิคปฏิบัติการ (Technician)\\
+  3) โค้ชฝึกคิดวิเคราะห์สาเหตุ (Troubleshooting Coach)
+};
+
+\node[card=blue!70!black, text width=6.2cm, below=0.22cm of iv1] (iv2) {%
+  \textbf{\textcolor{blue!70!black}{2. สถาปัตยกรรมความปลอดภัย 5 ชั้น}}\\
+  1) กลไกจัดสรรบทบาทแบบกำหนดผลลัพธ์แน่นอน\\
+  2) เกราะป้องกันการเฉลยคำตอบและคัดกรองข้อมูลส่วนบุคคล\\
+  3) ตัดสิทธิ์ AI ระดับเซิร์ฟเวอร์ช่วงการประเมินผล
+};
+
+\node[card=blue!70!black, text width=6.2cm, below=0.22cm of iv2] (iv3) {%
+  \textbf{\textcolor{blue!70!black}{3. รูปแบบการเรียนรู้ APT (5 แผน 10 ชั่วโมง)}}\\
+  1) Assess: ประเมินทักษะตั้งต้น\\
+  2) Persona-guided Solving: ฝึก 3 กรณีศึกษา\\
+  3) Transfer \& Test: ทดสอบถ่ายโอนการเรียนรู้
+};
+
+\begin{scope}[on background layer]
+  \node[outer=blue!70!black, fit=(iv_hdr)(iv1)(iv2)(iv3)] (iv_box) {};
+\end{scope}
+
+% Right column: Dependent Variable
+\node[hdr=teal!70!black, text width=6.2cm] (dv_hdr) at (9.6,0) {ตัวแปรตาม (Dependent Variable)};
+
+\node[card=teal!70!black, text width=6.2cm, below=0.25cm of dv_hdr] (dv1) {%
+  \textbf{\textcolor{teal!70!black}{1. ทักษะการวิเคราะห์และแก้ปัญหา 6 มิติ}}\\
+  1) การระบุปัญหาและสังเกตอาการ\\
+  2) การตั้งสมมติฐานเชิงเหตุผล\\
+  3) การวางแผนตรวจเช็กที่ปลอดภัย\\
+  4) การตีความและวิเคราะห์หลักฐาน\\
+  5) การตัดสินใจแก้ปัญหาตามหลักฐาน\\
+  6) การตรวจสอบและยืนยันผล\\
+  \textit{(เกณฑ์ผ่าน: นักศึกษาร้อยละ 70 ผ่านระดับ 2 ขึ้นไป)}
+};
+
+\node[card=teal!70!black, text width=6.2cm, below=0.28cm of dv1, minimum height=2.65cm] (dv2) {%
+  \textbf{\textcolor{teal!70!black}{2. ความสามารถในการถ่ายโอนการเรียนรู้}}\\
+  1) ประยุกต์กระบวนการวินิจฉัย 6 มิติกับกรณีปัญหาใหม่\\
+  2) ปฏิบัติงานได้อย่างอิสระโดยไม่ใช้ปัญญาประดิษฐ์\\
+  \textit{(เกณฑ์ผ่าน: นักศึกษาร้อยละ 70 ผ่านระดับ 2 ขึ้นไป)}
+};
+
+\begin{scope}[on background layer]
+  \node[outer=teal!70!black, fit=(dv_hdr)(dv1)(dv2)] (dv_box) {};
+\end{scope}
+
+% Connecting Arrow (strictly horizontal)
+\draw[arr] (iv_box.east |- 0,-4.5) -- node[above=5pt, align=center, font=\fontsize{13bp}{16bp}\selectfont\bfseries] {การเสริมต่อ\\การเรียนรู้\\2 วงจร} (dv_box.west |- 0,-4.5);
+
+% Bottom Context Banner
+\path (iv_box.south west) -- (dv_box.south east) coordinate[midway] (bot_mid);
+\node[banner, text width=15.9cm, below=0.35cm of bot_mid] (bot) {%
+  กลุ่มเป้าหมาย: นักศึกษาชั้นปีที่ 2 สาขาวิชาคอมพิวเตอร์ศึกษา มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา (จำนวน 20 คน) รายวิชา ED 28203
+};
+
+\end{tikzpicture}
+\end{document}

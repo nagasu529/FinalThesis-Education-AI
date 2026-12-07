@@ -1,0 +1,104 @@
+% ==============================================================================
+% examples/bsru_layout_proof.tex — Synthetic Layout Proof Fixture (Spec §15.5)
+% Tests every BSRU page type without touching actual research content
+% ==============================================================================
+\documentclass[
+  language=thai,
+  mode=full,
+  type=thematic,
+  degreelevel=master,
+  bindingoffset=0in,
+  folio=topright,
+  flyleaf=false
+]{../bsru-thesis}
+
+\bsrutitleth{ตัวอย่างชื่อเรื่องสารนิพนธ์ขนาดยาวสำหรับทดสอบการจัดหน้าปกและระยะบรรทัดตามมาตรฐานบัณฑิตวิทยาลัย มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา}
+\bsrutitleen{Sample Long Thematic Paper Title for Layout Proofing and Vertical Anchor Verification at Bansomdejchaopraya Rajabhat University}
+\bsruauthorth{ชื่อผู้วิจัย ทดสอบ}
+\bsruauthorthfull{นายชื่อผู้วิจัย ทดสอบ}
+\bsruauthoren{Sample Researcher}
+\bsrudegreeth{ครุศาสตรมหาบัณฑิต}
+\bsrudegreeen{Master of Education}
+\bsruprogramth{นวัตกรรมการจัดการเรียนรู้}
+\bsruprogramen{Innovative Learning Management}
+\bsruyearbe{2569}
+\bsruyearce{2026}
+\bsruadvisorth{ผู้ช่วยศาสตราจารย์ ดร.อาจารย์ที่ปรึกษา หลัก}
+\bsruadvisoren{Asst. Prof. Dr. Major Advisor}
+
+\begin{document}
+
+\makebsrucover
+\makebsruapproval
+
+\frontmatter
+
+\begin{bsruabstractth}{ตัวอย่างคำสำคัญที่หนึ่ง ตัวอย่างคำสำคัญที่สอง ตัวอย่างคำสำคัญที่สาม}
+ข้อความสมมติสำหรับทดสอบรูปแบบบทคัดย่อภาษาไทย ขนาดตัวอักษร 16 พอยต์ ระยะย่อหน้า 0.63 นิ้ว และระยะบรรทัด 21 พอยต์ ตามข้อกำหนดของคู่มือสารนิพนธ์ มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา
+
+ผลการวิจัยพบว่า 1. ข้อความทดสอบผลลัพธ์ข้อที่หนึ่ง 2. ข้อความทดสอบผลลัพธ์ข้อที่สอง
+\end{bsruabstractth}
+
+\begin{bsruabstracten}{Sample Keyword One, Sample Keyword Two, Sample Keyword Three}
+Synthetic text for testing the paired English abstract layout, 18 bp metadata table, 16 bp bold heading, 16 bp body font, and comma-separated keywords per BSRU Thesis Specification v0.2.
+\end{bsruabstracten}
+
+\begin{bsruacknowledgement}
+ข้อความสมมติสำหรับทดสอบหน้ากิตติกรรมประกาศและตำแหน่งชื่อผู้วิจัยชิดขวาโดยไม่ใส่คำนำหน้าชื่อ
+\end{bsruacknowledgement}
+
+\bsrutableofcontents
+\bsrufrontlists
+
+\mainmatter
+
+\chapter{บทนำ}
+
+\section{ความเป็นมาและความสำคัญของปัญหา}
+ข้อความตัวอย่างในบทที่ 1 เพื่อตรวจสอบระยะขอบ 1 นิ้ว ระยะย่อหน้า 0.63 นิ้ว และการตัดคำภาษาไทยร่วมกับคำภาษาอังกฤษ เช่น Constructive Alignment และ Pedagogical Guardrails อย่างถูกต้อง
+
+\subsection{หัวข้อรองระดับที่หนึ่ง}
+ข้อความตัวอย่างภายใต้หัวข้อรองขนาด 16 พอยต์ตัวหนาเยื้องเข้าตามระยะย่อหน้า
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][3cm][c]{0.6\linewidth}{\centering ตัวอย่างกรอบภาพสำหรับทดสอบ}}
+  \caption{ตัวอย่างกรอบแนวคิดการวิจัย}
+  \bsrusource{ผู้วิจัย, 2569 : 1}
+\end{figure}
+
+\chapter{ผลการวิเคราะห์ข้อมูล}
+
+\section{ตอนที่ 1 ตัวอย่างตารางข้ามหน้า}
+ข้อความนำก่อนตารางเพื่อทดสอบการจัดวางคำอธิบายตารางชิดซ้ายและหัวตารางซ้ำข้ามหน้า
+
+\begin{longtable}{@{}p{0.25\linewidth}p{0.50\linewidth}p{0.20\linewidth}@{}}
+  \caption{ตัวอย่างตารางแสดงผลข้ามหน้าตามมาตรฐาน} \\
+  \toprule
+  \textbf{รายการ} & \textbf{คำอธิบายตัวอย่าง} & \textbf{ค่าสถิติ} \\
+  \midrule
+  \endfirsthead
+  \bsrutablecontcaption \\
+  \toprule
+  \textbf{รายการ} & \textbf{คำอธิบายตัวอย่าง} & \textbf{ค่าสถิติ} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  รายการที่ 1 & ข้อความทดสอบบรรทัดที่ 1 & 4.50 \\
+  รายการที่ 2 & ข้อความทดสอบบรรทัดที่ 2 & 4.60 \\
+  รายการที่ 3 & ข้อความทดสอบบรรทัดที่ 3 & 4.70 \\
+\end{longtable}
+
+\bsruappendixgroup
+\bsruappendix{ก}{ตัวอย่างภาคผนวก ก}
+ข้อความตัวอย่างภายในภาคผนวก ก
+
+\begin{bsruprofile}
+\noindent\begin{tabular}{@{}p{144bp}@{}p{\linewidth-144bp}@{}}
+  \textbf{ชื่อ-สกุล} & นายชื่อผู้วิจัย ทดสอบ \\
+  \textbf{ประวัติการศึกษา} & ปริญญาตรี สาขาวิชาตัวอย่าง \\
+\end{tabular}
+\end{bsruprofile}
+
+\end{document}

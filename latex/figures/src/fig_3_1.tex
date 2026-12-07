@@ -1,0 +1,111 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{THSarabunPSK Regular.ttf}[
+  Path=../../fonts/,
+  BoldFont={THSarabunPSK Bold.ttf},
+  ItalicFont={THSarabunPSK Italic.ttf},
+  BoldItalicFont={THSarabunPSK BoldItalic.ttf},
+  Script=Thai,
+  Ligatures=TeX
+]
+\XeTeXlinebreaklocale "th"
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\fontsize{14bp}{17.5bp}\selectfont,
+  layer/.style={rounded corners=6pt, draw=#1, fill=#1!6, line width=1.2pt, inner sep=8pt},
+  lhdr/.style={font=\fontsize{15bp}{19bp}\selectfont\bfseries, text=#1!80!black, anchor=west},
+  card/.style={rounded corners=4pt, draw=#1!50!white, fill=white, line width=0.8pt, align=left, inner sep=6pt, font=\fontsize{13.5bp}{17bp}\selectfont},
+  arr/.style={-{Stealth[length=3.2mm,width=2.4mm]}, line width=1.4pt, draw=black!75},
+  arrlbl/.style={fill=white, inner sep=2pt, font=\fontsize{13bp}{16bp}\selectfont\bfseries, text=black!80}
+]
+
+% --- Layer 1 ---
+\node[card=blue!70!black, text width=7.0cm] (l1a) at (0,0) {%
+  \textbf{\textcolor{blue!70!black}{ส่วนต่อประสานผู้เรียน (/student)}}\\
+  รหัสนามแฝง เลือกกรณีศึกษา บทบาทที่ได้รับ\\
+  พื้นที่สนทนา ปุ่มคำสั่งลัด และปุ่มแจ้งเหตุฉุกเฉิน
+};
+\node[card=blue!70!black, text width=7.0cm, right=0.45cm of l1a] (l1b) {%
+  \textbf{\textcolor{blue!70!black}{แผงควบคุมผู้สอน (/instructor)}}\\
+  ติดตาม 20 เซสชันแบบทันเวลา แจ้งเตือนความเสี่ยง\\
+  ปรับเปลี่ยนบทบาท (Override) และปุ่มหยุดฉุกเฉิน
+};
+\node[lhdr=blue!70!black, above=0.14cm of l1a.north west, anchor=south west] (l1h) {ชั้นที่ 1: ส่วนต่อประสานผู้ใช้ (Client Interface Layer)};
+\begin{scope}[on background layer]
+  \node[layer=blue!70!black, fit=(l1h)(l1a)(l1b)] (L1) {};
+\end{scope}
+
+% --- Layer 2 ---
+\node[card=red!70!black, text width=4.45cm, below=2.10cm of l1a.south west, anchor=north west] (l2a) {%
+  \textbf{\textcolor{red!70!black}{ควบคุมโหมดกิจกรรม}}\\
+  ตัดสิทธิ์ AI ช่วงประเมินผล\\
+  (Baseline / Post / Transfer)
+};
+\node[card=red!70!black, text width=4.45cm, right=0.35cm of l2a] (l2b) {%
+  \textbf{\textcolor{red!70!black}{คัดกรองข้อมูลส่วนบุคคล}}\\
+  สกัดชื่อ รหัส เบอร์โทร\\
+  ไม่จัดเก็บข้อมูลระบุตัวตน
+};
+\node[card=red!70!black, text width=4.45cm, right=0.35cm of l2b] (l2c) {%
+  \textbf{\textcolor{red!70!black}{เกราะป้องกันทางการสอน}}\\
+  เตือนภัยไฟฟ้าสถิต (ESD)\\
+  ห้ามเฉลยคำตอบล่วงหน้า
+};
+\node[lhdr=red!70!black, above=0.14cm of l2a.north west, anchor=south west] (l2h) {ชั้นที่ 2: ควบคุมความปลอดภัยและนโยบาย (API Gateway \& Guardrails Layer)};
+\begin{scope}[on background layer]
+  \node[layer=red!70!black, fit=(l2h)(l2a)(l2b)(l2c)] (L2) {};
+\end{scope}
+
+\draw[arr] (L1.south) -- node[arrlbl] {ส่งข้อความสนทนา (Session ID, Message)} (L2.north);
+
+% --- Layer 3 ---
+\node[card=teal!70!black, text width=4.45cm, below=2.65cm of l2a.south west, anchor=north west] (l3a) {%
+  \textbf{\textcolor{teal!70!black}{1. ผู้ช่วยสอนมโนทัศน์พื้นฐาน}}\\
+  อธิบาย $\rightarrow$ ยกตัวอย่าง $\rightarrow$ ตรวจเข้าใจ\\
+  (Foundation Tutor)
+};
+\node[card=teal!70!black, text width=4.45cm, right=0.35cm of l3a] (l3b) {%
+  \textbf{\textcolor{teal!70!black}{2. ช่างเทคนิคปฏิบัติการ}}\\
+  สังเกต $\rightarrow$ ตรวจเช็ก $\rightarrow$ ทดสอบ $\rightarrow$ ยืนยัน\\
+  (Technician)
+};
+\node[card=teal!70!black, text width=4.45cm, right=0.35cm of l3b] (l3c) {%
+  \textbf{\textcolor{teal!70!black}{3. โค้ชฝึกคิดวิเคราะห์สาเหตุ}}\\
+  สมมติฐาน $\rightarrow$ หลักฐาน $\rightarrow$ คำถาม $\rightarrow$ ตัดสินใจ\\
+  (Troubleshooting Coach)
+};
+\node[font=\fontsize{13.5bp}{17bp}\selectfont\bfseries, text=teal!80!black, above=0.14cm of l3a.north west, anchor=south west] (l3sub) {กลไกจัดสรรบทบาทแบบกำหนดผลลัพธ์แน่นอนตามคะแนนรูบริก 6 มิติ และคำสั่งผู้สอน};
+\node[lhdr=teal!70!black, above=0.06cm of l3sub.north west, anchor=south west] (l3h) {ชั้นที่ 3: จัดการการสอนอัจฉริยะ (Core Pedagogical Layer)};
+\begin{scope}[on background layer]
+  \node[layer=teal!70!black, fit=(l3h)(l3sub)(l3a)(l3b)(l3c)] (L3) {};
+\end{scope}
+
+\draw[arr] (L2.south) -- node[arrlbl] {ข้อความที่ผ่านการคัดกรองและระบุบทบาทเป้าหมาย} (L3.north);
+
+% --- Layer 4 & Layer 5 ---
+\node[card=orange!75!black, text width=6.95cm, below=1.55cm of l3a.south west, anchor=north west, minimum height=3.15cm] (l4b) {%
+  \textbf{\textcolor{orange!75!black}{ชั้นที่ 4: คลังกรณีศึกษาและเครื่องมือ (Knowledge \& Tools)}}\\[3pt]
+  1. คลังกรณีศึกษาจำลอง 3 เรื่องแบบอ่านอย่างเดียว:\\
+  \hspace*{1em}1) ปัญหาไม่ขึ้นภาพและแรม (No Display / RAM)\\
+  \hspace*{1em}2) ปัญหา DHCP และหมายเลข APIPA 169.254\\
+  \hspace*{1em}3) ปัญหา DNS และ Default Gateway\\
+  2. เครื่องมือจ่ายผลตรวจตามคำสั่งจริง (ป้องกันข้อมูลเท็จ)
+};
+
+\node[card=darkgray, text width=6.95cm, right=0.45cm of l4b, minimum height=3.15cm] (l5b) {%
+  \textbf{\textcolor{black!85}{ชั้นที่ 5: จัดเก็บและตรวจสอบย้อนกลับ (Persistence \& Audit)}}\\[3pt]
+  1. ฐานข้อมูล SQLite โหมด WAL แยก 20 เซสชันอิสระ\\
+  2. แยกจัดเก็บข้อความดิบกับข้อความที่ผ่านการคัดกรอง\\
+  3. บันทึกค่าแฮช SHA-256 สำหรับตรวจสอบย้อนกลับ\\
+  4. ส่งออกข้อมูลวิจัยแบบไม่ระบุตัวบุคคล\\
+  \hspace*{1em}(ยืนยันไม่พบการรั่วไหลของข้อมูลข้ามเซสชัน)
+};
+
+\draw[arr] (L3.south -| l4b.north) -- node[arrlbl] {เรียกดูหลักฐานแบบอ่านอย่างเดียว} (l4b.north);
+\draw[arr] (L3.south -| l5b.north) -- node[arrlbl] {บันทึกประวัติและสถานะตรวจสอบ} (l5b.north);
+
+\end{tikzpicture}
+\end{document}

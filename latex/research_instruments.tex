@@ -35,7 +35,7 @@
 
 \section{หมวดที่ 1: เครื่องมือที่เป็นนวัตกรรมทางการศึกษา (Innovations)}
 
-\subsection{1.1 แผนการจัดการเรียนรู้ตามรูปแบบ APT Model (5 แผน รวม 10 ชั่วโมง)}
+\subsection{แผนการจัดการเรียนรู้ตามรูปแบบ APT Model (5 แผน รวม 10 ชั่วโมง)}
 ออกแบบสำหรับการจัดกิจกรรมในสัปดาห์ที่ 10--14 ภายใต้วงจรการวิจัยปฏิบัติการในชั้นเรียน (CAR 2 วงจร):
 \begin{itemize}
     \item \textbf{แผนที่ 1 (วงจรที่ 1):} การประเมินพื้นฐานและปฐมนิเทศระบบจำลองปัญหาฮาร์ดแวร์ (No Display/RAM)
@@ -45,7 +45,7 @@
     \item \textbf{แผนที่ 5 (วงจรที่ 2):} การประเมินผลหลังเรียน (Post Performance Task) และภาระงานส่งผ่านทักษะ (Transfer Task)
 \end{itemize}
 
-\subsection{1.2 ชุดกรณีปัญหาจำลองมาตรฐาน (Standard Simulated Case Bank)}
+\subsection{ชุดกรณีปัญหาจำลองมาตรฐาน (Standard Simulated Case Bank)}
 ชุดโจทย์จำลองเชิงลึก 3 กรณี ที่กำหนดสถานะความจริง (Ground Truth Evidence) ไว้อย่างชัดเจน:
 \begin{enumerate}
     \item \textbf{Case CS-01 (No Display / RAM Oxidation):} เครื่องคอมพิวเตอร์เปิดติด พัดลมหมุน แต่ไม่มีภาพขึ้นหน้าจอ มีเสียงสัญญาณเตือนจากเมนบอร์ด (Beep Code: 1 Long, 2 Short)
@@ -53,7 +53,7 @@
     \item \textbf{Case CS-03 (DNS Failure / Unreachable Domain Name):} คอมพิวเตอร์สามารถ Ping ไปยังหมายเลขไอพีภายนอกได้ (เช่น 8.8.8.8) แต่ไม่สามารถเปิดเว็บไซต์ผ่านชื่อโดเมนเนมได้
 \end{enumerate}
 
-\subsection{1.3 ระบบตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท (AI Persona Simulator)}
+\subsection{ระบบตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท (AI Persona Simulator)}
 ระบบเว็บแอปพลิเคชันที่พัฒนาด้วย FastAPI และสถาปัตยกรรม 5 ชั้น (API Gate, Guardrails, Router, Agent Core, Audit DB) โดยกำหนด 3 บทบาททางการสอน (Pedagogical Personas):
 \begin{itemize}
     \item \textbf{📘 Foundation Tutor:} เน้นการเสริมมโนทัศน์ ใช้กรอบ \texttt{Explain $\rightarrow$ Example $\rightarrow$ Check} สำหรับผู้เรียนที่มีข้อบกพร่องในมิติด้านการระบุปัญหาหรือสมมติฐาน
@@ -61,7 +61,7 @@
     \item \textbf{🧠 Troubleshooting Coach:} เน้นการเชื่อมโยงเหตุและผล ใช้กรอบ \texttt{Hypothesis $\rightarrow$ Evidence $\rightarrow$ Question $\rightarrow$ Decision} สำหรับผู้เรียนที่ต้องพัฒนาการตัดสินใจ
 \end{itemize}
 
-\subsection{1.4 การตรวจสอบคุณภาพเครื่องมือนวัตกรรม (Rating Scale 5 ระดับ)}
+\subsection{การตรวจสอบคุณภาพเครื่องมือนวัตกรรม (Rating Scale 5 ระดับ)}
 ประเมินโดยผู้เชี่ยวชาญ 3 ท่าน ใน 4 ด้านหลัก (16 รายการ):
 \begin{enumerate}
     \item \textbf{ด้านความถูกต้องตามหลักวิชาการ (Academic Correctness):} ความถูกต้องของหลักการฮาร์ดแวร์ เครือข่าย และขั้นตอนการแก้ปัญหา
@@ -77,14 +77,14 @@
 
 \section{หมวดที่ 2: เครื่องมือเก็บรวบรวมข้อมูลเชิงประจักษ์}
 
-\subsection{2.1 แบบทดสอบภาระงานปฏิบัติ (Practical Performance Tasks)}
+\subsection{แบบทดสอบภาระงานปฏิบัติ (Practical Performance Tasks)}
 ใช้สำหรับวัดผลสัมฤทธิ์ก่อนเรียน (Baseline), หลังเรียน (Post-test), และการถ่ายโอนการเรียนรู้ (Transfer Task) ในสภาพแวดล้อมที่ \textbf{ไม่อนุญาตให้ใช้ AI}:
 \begin{itemize}
     \item \textbf{การตรวจสอบคุณภาพ:} ใช้ \textbf{ดัชนีความสอดคล้องเชิงเนื้อหากับวัตถุประสงค์ (IOC: Index of Item-Objective Congruence)} โดยผู้เชี่ยวชาญ 3 ท่าน ให้คะแนน $+1$ (สอดคล้อง), $0$ (ไม่แน่ใจ), $-1$ (ไม่สอดคล้อง)
     \item \textbf{เกณฑ์การยอมรับ:} ค่า $IOC \ge 0.50$ ทุกข้อสอบและภาระงาน
 \end{itemize}
 
-\subsection{2.2 เกณฑ์การประเมินรูบริก 6 มิติ (Diagnostic Reasoning Scoring Rubrics)}
+\subsection{เกณฑ์การประเมินรูบริก 6 มิติ (Diagnostic Reasoning Scoring Rubrics)}
 เกณฑ์การประเมินแบบมาตรวัด 4 ระดับ (0--3 คะแนน รวม 18 คะแนนเต็ม):
 \begin{enumerate}
     \item \textbf{มิติที่ 1 (Problem Identification):} การจำแนกและระบุอาการผิดปกติได้อย่างแม่นยำ
@@ -100,10 +100,10 @@
     \item ดัชนีความตรงเชิงเนื้อหาทั้งฉบับ: $S\text{-}CVI/Ave \ge 0.90$
 \end{itemize}
 
-\subsection{2.3 แบบสะท้อนคิดท้ายคาบเรียน (Student Exit Ticket)}
+\subsection{แบบสะท้อนคิดท้ายคาบเรียน (Student Exit Ticket)}
 เครื่องมือประเมินเพื่อการเรียนรู้ (Formative Assessment) 4 คำถามปลายเปิดและมาตรวัดความมั่นใจ เพื่อใช้เป็นข้อมูลสะท้อนผลในการปรับกิจกรรมวงจรที่ 2 ตรวจสอบคุณภาพด้วยเกณฑ์ CVI เช่นเดียวกัน
 
-\subsection{2.4 ความเที่ยงตรงของการประเมินชิ้นงาน (Inter-Rater Reliability)}
+\subsection{ความเที่ยงตรงของการประเมินชิ้นงาน (Inter-Rater Reliability)}
 ใช้ผู้ประเมินอิสระ 2 ท่าน (Double Scoring) ตรวจให้คะแนนชิ้นงานภาระงานของผู้เรียน แล้วนำมาวิเคราะห์หาค่าความสอดคล้องด้วย \textbf{Quadratic Weighted Cohen's Kappa ($\kappa_w$)} โดยมีเกณฑ์การยอมรับ $\kappa_w \ge 0.70$
 
 \vspace{0.4cm}

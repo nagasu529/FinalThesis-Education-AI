@@ -7,8 +7,9 @@
 
 % Thai word breaking support in XeTeX
 \XeTeXlinebreaklocale "th"
-\XeTeXlinebreakskip = 0pt plus 1pt
-\sloppy
+\XeTeXlinebreakskip = 0pt plus 0.05pt
+\tolerance=1000
+\emergencystretch=1.5em
 
 
 \usepackage{geometry}
@@ -28,6 +29,8 @@
 \setlength{\parskip}{4pt}
 
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \graphicspath{{figures/}{latex/figures/}{../figures/}{doc/02_chapters/figures/}}
 
 \usepackage{amsmath,amssymb}

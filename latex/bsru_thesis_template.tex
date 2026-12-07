@@ -1,0 +1,117 @@
+% ==============================================================================
+% bsru_thesis_template.tex — Main BSRU-Compliant Entry Point
+% ==============================================================================
+\documentclass[
+  language=thai,
+  mode=full,
+  type=casestudy,
+  degreelevel=master,
+  bindingoffset=0in,
+  folio=topright,
+  flyleaf=false
+]{bsru-thesis}
+
+\input{metadata}
+
+% Helper to include existing appendix files without duplicating their legacy \chapter* heading
+\makeatletter
+\newcommand{\bsruinputappendixcontent}[1]{%
+  \begingroup
+  \renewcommand{\chapter}{\@ifstar{\@gobble}{\@gobble}}%
+  \renewcommand{\addcontentsline}[3]{}%
+  \input{#1}%
+  \endgroup
+}
+\makeatother
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% 1. Inner Covers (Thai + Paired English) & Approval Page (folios hidden)
+% ------------------------------------------------------------------------------
+\makebsrucover
+\makebsruapproval
+
+% ------------------------------------------------------------------------------
+% 2. Front Matter (Thai alphabetical pagination: ก, ข, ค, ง, ...)
+%    Thai Abstract (1 page) -> English Abstract (1 page) -> Acknowledgement
+%    -> TOC -> LOT -> LOF
+% ------------------------------------------------------------------------------
+\frontmatter
+
+\begin{bsruabstractth}{ตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาท ทักษะการวิเคราะห์และแก้ปัญหา แบบประเมินทักษะการแก้ปัญหา การวิจัยปฏิบัติการในชั้นเรียน การถ่ายโอนการเรียนรู้}
+การวิจัยปฏิบัติการในชั้นเรียน 2 วงจรนี้ มีวัตถุประสงค์เพื่อ (1) พัฒนาตัวช่วยการเรียนรู้ปัญญาประดิษฐ์แบบกำหนดบทบาทและเครื่องมือวิจัยสำหรับส่งเสริมทักษะการวิเคราะห์และแก้ปัญหาฮาร์ดแวร์คอมพิวเตอร์และระบบเครือข่าย (2) ตรวจสอบคุณภาพเครื่องมือวิจัยและวิเคราะห์บริบทการทำงานของตัวช่วยการเรียนรู้ปัญญาประดิษฐ์ และ (3) ศึกษาพัฒนาการทักษะการวิเคราะห์และแก้ปัญหาและการถ่ายโอนการเรียนรู้สู่สถานการณ์ใหม่ กลุ่มเป้าหมายคือ นักศึกษาชั้นปีที่ 2 สาขาวิชาคอมพิวเตอร์ศึกษา มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา จำนวน 20 คน นวัตกรรมประกอบด้วยแผนการจัดการเรียนรู้ 5 แผน (10 ชั่วโมง) กรณีศึกษาจำลอง 3 กรณี และระบบปัญญาประดิษฐ์ 3 บทบาท (ผู้ช่วยสอนมโนทัศน์พื้นฐาน ช่างเทคนิคปฏิบัติการ และโค้ชฝึกคิดวิเคราะห์สาเหตุ) ภายใต้สถาปัตยกรรมความปลอดภัย 5 ชั้น เก็บข้อมูลด้วยรูบริก 6 มิติ (18 คะแนน) โดยผู้ประเมินอิสระ 2 ท่าน และแบบทดสอบถ่ายโอนการเรียนรู้
+
+ผลการวิจัยพบว่า (1) ได้เว็บแอปพลิเคชันปัญญาประดิษฐ์ 3 บทบาทภายใต้สถาปัตยกรรมความปลอดภัย 5 ชั้น พร้อมแผนการเรียนรู้ 5 แผน กรณีศึกษา 3 กรณี และรูบริก 6 มิติ (2) เครื่องมือนวัตกรรมมีคุณภาพระดับมากที่สุด (ค่าเฉลี่ย 4.69, ส่วนเบี่ยงเบนมาตรฐาน 0.45) แบบทดสอบภาระงานมีค่าดัชนีความสอดคล้องเฉลี่ย 0.93 ความเชื่อมั่น 0.84 รูบริกและแบบสะท้อนคิดมีค่าความตรงเชิงเนื้อหา 1.00 ความสอดคล้องระหว่างผู้ประเมิน 0.88 ระบบผ่านเกณฑ์มาตรฐานครบ 9 สถานการณ์ รองรับพร้อมกัน 20 บัญชีโดยไม่พบข้อมูลรั่วไหล และจัดสรรบทบาทในกลุ่มผู้เรียนเสมือน 3 ระดับได้ถูกต้องร้อยละ 100 และ (3) นักศึกษามีคะแนนหลังเรียนสูงกว่าก่อนเรียนอย่างมีนัยสำคัญทางสถิติที่ระดับ .05 และถ่ายโอนการเรียนรู้ผ่านเกณฑ์ร้อยละ 80.00
+\end{bsruabstractth}
+
+\begin{bsruabstracten}{Role-Specified Pedagogical AI Agents, Troubleshooting Skills, Problem-Solving Assessment Rubric, Classroom Action Research, Transfer of Learning}
+This two-cycle classroom action research aimed to: (1) develop role-specified pedagogical AI agents and research instruments for computer hardware and network troubleshooting; (2) examine instrument quality and the AI operational context; and (3) investigate students' troubleshooting skill development and learning transfer. The purposive sample comprised 20 second-year computer education undergraduates at Bansomdejchaopraya Rajabhat University. Innovations included five lesson plans (10 hours), three simulated cases, and three AI personas (Foundation Tutor, Technician, Troubleshooting Coach) under a five-layer safety architecture. Data were collected using a six-dimension rubric (18 points) scored by two independent raters and an unassisted transfer test.
+
+Results revealed that: (1) a web-based AI application with three pedagogical roles under a five-layer safety architecture, five lesson plans, three cases, and a six-dimension rubric were developed; (2) innovations received the highest quality rating (Mean = 4.69, SD = 0.45), performance tasks achieved mean IOC = 0.93 and KR-20 = 0.84, the rubric and reflection form achieved CVI = 1.00 and inter-rater reliability = 0.88, and the system passed all nine benchmark scenarios with zero critical failures, isolated 20 concurrent sessions without leakage, and achieved 100\% routing and safety accuracy across three simulated cohorts; and (3) post-test scores significantly exceeded pre-test scores (p < .05), with 80.00\% unassisted transfer mastery.
+\end{bsruabstracten}
+
+\begin{bsruacknowledgement}
+การศึกษารายกรณีฉบับนี้สำเร็จลุล่วงไปได้ด้วยความกรุณาและความช่วยเหลืออย่างดียิ่งจากบุคคลและหน่วยงานหลายฝ่าย ผู้วิจัยขอกราบขอบพระคุณเป็นอย่างสูงไว้ ณ โอกาสนี้
+
+ขอกราบขอบพระคุณ \textbf{ผู้ช่วยศาสตราจารย์ ดร.ธนภัทร จันทร์เจริญ} อาจารย์ที่ปรึกษาหลัก ที่ได้ให้คำปรึกษา คำแนะนำอันทรงคุณค่ายิ่ง ตลอดจนช่วยตรวจสอบ แก้ไขข้อบกพร่อง และชี้แนะแนวคิดระเบียบวิธีวิจัย การออกแบบสถาปัตยกรรมระบบปัญญาประดิษฐ์ทางการสอน และการประเมินผลเชิงประจักษ์อย่างใกล้ชิดและต่อเนื่องด้วยความเมตตายิ่ง
+
+ขอกราบขอบพระคุณผู้ทรงคุณวุฒิทั้ง 3 ท่าน ได้แก่ ผู้ช่วยศาสตราจารย์อังคาร ปริญญาชัยศักดิ์ ผู้ช่วยศาสตราจารย์ ดร.วรุตม์ พลอยสวยงาม และผู้ช่วยศาสตราจารย์ ดร.นันทพร ชื่นสุพันธรัตน์ ที่ได้สละเวลาอันมีค่ายิ่งในการตรวจสอบคุณภาพของแผนการจัดการเรียนรู้ ชุดกรณีศึกษาจำลองปัญหา ระบบตัวช่วยการเรียนรู้ปัญญาประดิษฐ์ และแบบประเมินทักษะการแก้ปัญหา 6 มิติ พร้อมทั้งให้ข้อเสนอแนะในการปรับปรุงเครื่องมือวิจัยให้มีความเที่ยงตรงและสมบูรณ์ตามหลักวิชาการ
+
+ขอขอบคุณคณาจารย์ประจำสาขาวิชาคอมพิวเตอร์ศึกษา คณะครุศาสตร์ และบัณฑิตวิทยาลัย มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา ทุกท่านที่ได้ประสิทธิ์ประสาทวิชาความรู้และสนับสนุนการดำเนินงานวิจัยในครั้งนี้ ตลอดจนนักศึกษาชั้นปีที่ 2 สาขาวิชาคอมพิวเตอร์ศึกษา ผู้เข้าร่วมการวิจัยทุกคนในรายวิชา ED 28203 ฮาร์ดแวร์คอมพิวเตอร์ ระบบปฏิบัติการและเครือข่าย ภาคการศึกษาที่ 1 ปีการศึกษา 2569 ที่ได้ให้ความร่วมมือในการเข้าร่วมกิจกรรมการเรียนรู้ การฝึกปฏิบัติการแก้ปัญหา และการสะท้อนคิดอย่างเต็มกำลังความสามารถ
+
+คุณค่าและประโยชน์อันพึงมีจากการศึกษารายกรณีฉบับนี้ ผู้วิจัยขอมอบเป็นเครื่องบูชาพระคุณบิดา มารดา และบูรพาจารย์ทุกท่านที่ได้อบรมสั่งสอน ตลอดจนผู้มีพระคุณทุกท่านที่มีส่วนช่วยให้การศึกษาวิจัยครั้งนี้สำเร็จสมบูรณ์
+\end{bsruacknowledgement}
+
+\bsrutableofcontents
+\bsrulistoftables
+\bsrulistoffigures
+
+% ------------------------------------------------------------------------------
+% 3. Main Matter (Arabic pagination starting at 1)
+% ------------------------------------------------------------------------------
+\mainmatter
+\bsrutocchapterheader
+
+\input{chapters/chapter1.tex}
+\input{chapters/chapter2.tex}
+\input{chapters/chapter3.tex}
+\input{chapters/chapter4.tex}
+\input{chapters/chapter5.tex}
+
+% ------------------------------------------------------------------------------
+% 4. Bibliography (APA 7th: Thai A-Z first, then English A-Z, NO [Author, Year])
+% ------------------------------------------------------------------------------
+\input{references_formatted.tex}
+
+% ------------------------------------------------------------------------------
+% 5. Appendices (Divider pages + content, including Appendix ฉ English Test)
+% ------------------------------------------------------------------------------
+\bsruappendixgroup
+
+\bsruappendix{ก}{รายนามและประวัติผู้เชี่ยวชาญตรวจสอบคุณภาพเครื่องมือวิจัย}
+\bsruinputappendixcontent{appendices/appendix_a.tex}
+
+\bsruappendix{ข}{เครื่องมือที่ใช้ในการเก็บรวบรวมข้อมูลและแบบประเมินคุณภาพ}
+\bsruinputappendixcontent{appendices/appendix_b.tex}
+
+\bsruappendix{ค}{แผนการจัดการเรียนรู้และชุดกรณีศึกษาจำลองปัญหา}
+\bsruinputappendixcontent{appendices/appendix_c.tex}
+
+\bsruappendix{ง}{รายงานผลการทดสอบระบบอัตโนมัติและเกณฑ์มาตรฐาน}
+\bsruinputappendixcontent{appendices/appendix_d.tex}
+
+\bsruappendix{จ}{ตารางข้อมูลคะแนนและค่าสถิติการวิเคราะห์รายบุคคล}
+\bsruinputappendixcontent{appendices/appendix_e.tex}
+
+\bsruappendix{ฉ}{ผลการสอบภาษาอังกฤษ}
+\bsruinputappendixcontent{appendices/appendix_f.tex}
+
+% ------------------------------------------------------------------------------
+% 6. Researcher Profile
+% ------------------------------------------------------------------------------
+\begin{bsruprofile}
+\bsruinputappendixcontent{appendices/cv.tex}
+\end{bsruprofile}
+
+\end{document}

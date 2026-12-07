@@ -1,0 +1,98 @@
+% ==============================================================================
+% bsru-localization.sty — Localization and Thai Alphabetical Counters for BSRU
+% Based on BSRU Thesis / Thematic Paper LaTeX Specification v0.2
+% ==============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bsru-localization}[2026/12/02 v0.2 BSRU Thesis Localization]
+
+% ------------------------------------------------------------------------------
+% Thai alphabetical counter (ก, ข, ค, ง, จ, ฉ, ช, ซ, ฌ, ญ, ...)
+% Used for Thai front matter pagination and Thai appendix lettering
+% ------------------------------------------------------------------------------
+\newcommand{\@thaialph}[1]{%
+  \ifcase#1\or
+    ก\or ข\or ค\or ง\or จ\or ฉ\or ช\or ซ\or ฌ\or ญ\or
+    ฎ\or ฏ\or ฐ\or ฑ\or ฒ\or ณ\or ด\or ต\or ถ\or ท\or
+    ธ\or น\or บ\or ป\or ผ\or ฝ\or พ\or ฟ\or ภ\or ม\or
+    ย\or ร\or ล\or ว\or ศ\or ษ\or ส\or ห\or ฬ\or อ\or ฮ%
+  \else
+    \ifnum#1<83
+      ก\expandafter\@thaialph{\numexpr#1-41\relax}%
+    \else
+      \arabic{#1}%
+    \fi
+  \fi
+}
+\newcommand{\thaialph}[1]{\expandafter\@thaialph\csname c@#1\endcsname}
+
+% ------------------------------------------------------------------------------
+% Localized Labels Setup (called by bsru-thesis.cls after option processing)
+% ------------------------------------------------------------------------------
+\newcommand{\bsru@setup@labels}[2]{%
+  % #1 = language (thai|english), #2 = type (thematic|thesis|casestudy)
+  \def\bsru@temp@thai{thai}%
+  \def\bsru@temp@thematic{thematic}%
+  \def\bsru@temp@casestudy{casestudy}%
+  \edef\bsru@arg@lang{#1}%
+  \edef\bsru@arg@type{#2}%
+
+  \ifx\bsru@arg@type\bsru@temp@casestudy
+    \gdef\bsru@doctype@th{การศึกษารายกรณี}%
+    \gdef\bsru@doctype@en{case study}%
+    \gdef\bsru@doctype@en@cap{Case Study}%
+  \else
+    \ifx\bsru@arg@type\bsru@temp@thematic
+      \gdef\bsru@doctype@th{สารนิพนธ์}%
+      \gdef\bsru@doctype@en{thematic paper}%
+      \gdef\bsru@doctype@en@cap{Thematic Paper}%
+    \else
+      \gdef\bsru@doctype@th{วิทยานิพนธ์}%
+      \gdef\bsru@doctype@en{thesis}%
+      \gdef\bsru@doctype@en@cap{Thesis}%
+    \fi
+  \fi
+
+  \ifx\bsru@arg@lang\bsru@temp@thai
+    \gdef\bsru@chaptername{บทที่}%
+    \gdef\bsru@contentsname{สารบัญ}%
+    \gdef\bsru@contentscontname{สารบัญ (ต่อ)}%
+    \gdef\bsru@lofname{สารบัญภาพ}%
+    \gdef\bsru@lofcontname{สารบัญภาพ (ต่อ)}%
+    \gdef\bsru@lotname{สารบัญตาราง}%
+    \gdef\bsru@lotcontname{สารบัญตาราง (ต่อ)}%
+    \gdef\bsru@pagelabel{หน้า}%
+    \gdef\bsru@figurename{ภาพที่}%
+    \gdef\bsru@tablename{ตารางที่}%
+    \gdef\bsru@tablecontlabel{(ต่อ)}%
+    \gdef\bsru@sourcelabel{ที่มา : }%
+    \gdef\bsru@bibname{บรรณานุกรม}%
+    \gdef\bsru@appendixgroupname{ภาคผนวก}%
+    \gdef\bsru@appendixprefix{ภาคผนวก}%
+    \gdef\bsru@profilename{ประวัติผู้วิจัย}%
+    \gdef\bsru@ackname{กิตติกรรมประกาศ}%
+    \gdef\bsru@abstractthname{บทคัดย่อ}%
+    \gdef\bsru@abstractenname{ABSTRACT}%
+  \else
+    \gdef\bsru@chaptername{Chapter}%
+    \gdef\bsru@contentsname{Contents}%
+    \gdef\bsru@contentscontname{Contents (Continued)}%
+    \gdef\bsru@lofname{List of Figures}%
+    \gdef\bsru@lofcontname{List of Figures (Continued)}%
+    \gdef\bsru@lotname{List of Tables}%
+    \gdef\bsru@lotcontname{List of Tables (Continued)}%
+    \gdef\bsru@pagelabel{Page}%
+    \gdef\bsru@figurename{Figure}%
+    \gdef\bsru@tablename{Table}%
+    \gdef\bsru@tablecontlabel{(Continued)}%
+    \gdef\bsru@sourcelabel{Source: }%
+    \gdef\bsru@bibname{References}%
+    \gdef\bsru@appendixgroupname{Appendixes}%
+    \gdef\bsru@appendixprefix{Appendix}%
+    \gdef\bsru@profilename{Research Profile}%
+    \gdef\bsru@ackname{Acknowledgement}%
+    \gdef\bsru@abstractthname{บทคัดย่อ}%
+    \gdef\bsru@abstractenname{ABSTRACT}%
+  \fi
+}
+
+\endinput
