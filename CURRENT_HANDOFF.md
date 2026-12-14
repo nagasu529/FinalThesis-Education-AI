@@ -1,6 +1,6 @@
 # Current Handoff — FinalThesis-Education-AI
 
-> **Last Updated:** 7 ธันวาคม 2569 (2026-12-07)  
+> **Last Updated:** 15 ธันวาคม 2569 (2026-12-15)  
 > **Release Tag / Milestone:** Revised Version & Second Release of Full Thesis (5 Chapters) + Final 10-Page Research Article Submitted  
 > **Canonical Rules & Full History:** [agent.md](./agent.md) | **Router:** [AGENTS.md](./AGENTS.md)
 
@@ -27,7 +27,7 @@
    - อาจารย์ที่ปรึกษาหลักทุกหน้า: **`ผู้ช่วยศาสตราจารย์ ดร.ธนภัทร จันทร์เจริญ`** / **`Assistant Professor Dr. Tanaput Chancharoen`**
 3. **หน้าอนุมัติจบ (`latex/bsru-thesis.cls`, `latex/metadata.tex`):**
    - หัวข้อ `คณะกรรมการสอบการศึกษารายกรณี`
-   - คณบดีบัณฑิตวิทยาลัย: **`ผู้ช่วยศาสตราจารย์ ดร.นุกูล สาระวงศ์`**
+   - คณบดีบัณฑิตวิทยาลัย: **`ผศ.ดร.นุกูล สาระวงศ์`**
    - กรรมการและอาจารย์ที่ปรึกษา: **`ผู้ช่วยศาสตราจารย์ ดร.ธนภัทร จันทร์เจริญ`**
    - เว้นเส้นประว่าง (`6.4cm`) ไว้ให้เติมชื่อ `ประธานกรรมการ` และ `กรรมการผู้ทรงคุณวุฒิ` ภายหลัง
 4. **บทคัดย่อไทย–อังกฤษไม่เกิน 1 หน้า (`latex/bsru_thesis_template.tex`, `latex/bsru-thesis.cls`):**
@@ -44,6 +44,7 @@
 8. **ฟอนต์ `TH SarabunPSK` เดียวกันทั้งเล่ม (`latex/bsru-thesis.cls`, `latex/fonts/`):**
    - แยกไฟล์ `THSarabunPSK` แท้ครบ 4 น้ำหนัก (`Regular`, `Bold`, `Italic`, `BoldItalic`) ไว้ใน `latex/fonts/`
    - ตั้งค่า serif/sans/mono และสัญลักษณ์สถิติ (`\xbar`, *SD*, *Mdn*, *IQR*, *N*) เป็น `TH SarabunPSK` ทั้งเล่ม และลบ `\texttt{...}` ออกทั้งหมด
+   - *(อัปเดต 15 ธ.ค. 2569)* กำหนด `WordSpace={1,1.2,0.8}` และ `\XeTeXlinebreakskip = 0pt` แก้ปัญหาฟอนต์หลักถูก `\setmonofont` ล้างค่า stretch เป็น `0pt` ทำให้ตัวหนังสือไทยและอังกฤษจัดชิดขอบสม่ำเสมอ ไม่มีคำไทยแตกห่างทั้งเล่ม
 9. **รายการเลขข้อชิดซ้ายและไม่มีจุด (`•`):**
    - ตั้งค่า `enumitem` (`wide=\parindent, leftmargin=0pt`) ให้บรรทัดที่ขึ้นใหม่ชิดซ้ายทั้งเล่ม
    - แปลงรายการ `\begin{itemize}` และขีดนำหน้าทั้งหมดในทุกบท ภาคผนวก และประวัติผู้วิจัยเป็นเลขข้อหรือตารางไร้เส้น

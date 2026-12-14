@@ -109,7 +109,8 @@
     ItalicFont={THSarabunPSK Italic.ttf},
     BoldItalicFont={THSarabunPSK BoldItalic.ttf},
     Script=Thai,
-    Ligatures=TeX
+    Ligatures=TeX,
+    WordSpace={1,1.2,0.8}
   ]%
   \setsansfont{THSarabunPSK Regular.ttf}[
     Path=fonts/,
@@ -117,7 +118,8 @@
     ItalicFont={THSarabunPSK Italic.ttf},
     BoldItalicFont={THSarabunPSK BoldItalic.ttf},
     Script=Thai,
-    Ligatures=TeX
+    Ligatures=TeX,
+    WordSpace={1,1.2,0.8}
   ]%
   \setmonofont{THSarabunPSK Regular.ttf}[
     Path=fonts/,
@@ -125,18 +127,18 @@
     ItalicFont={THSarabunPSK Italic.ttf},
     BoldItalicFont={THSarabunPSK BoldItalic.ttf},
     Script=Thai,
-    Ligatures=TeX
+    WordSpace={1,1.0,0.6}
   ]%
 }{%
   \IfFontExistsTF{TH SarabunPSK}{%
-    \setmainfont{TH SarabunPSK}[Script=Thai, Ligatures=TeX]%
-    \setsansfont{TH SarabunPSK}[Script=Thai, Ligatures=TeX]%
-    \setmonofont{TH SarabunPSK}[Script=Thai, Ligatures=TeX]%
+    \setmainfont{TH SarabunPSK}[Script=Thai, Ligatures=TeX, WordSpace={1,1.2,0.8}]%
+    \setsansfont{TH SarabunPSK}[Script=Thai, Ligatures=TeX, WordSpace={1,1.2,0.8}]%
+    \setmonofont{TH SarabunPSK}[Script=Thai, WordSpace={1,1.0,0.6}]%
   }{%
     \IfFontExistsTF{TH Sarabun PSK}{%
-      \setmainfont{TH Sarabun PSK}[Script=Thai, Ligatures=TeX]%
-      \setsansfont{TH Sarabun PSK}[Script=Thai, Ligatures=TeX]%
-      \setmonofont{TH Sarabun PSK}[Script=Thai, Ligatures=TeX]%
+      \setmainfont{TH Sarabun PSK}[Script=Thai, Ligatures=TeX, WordSpace={1,1.2,0.8}]%
+      \setsansfont{TH Sarabun PSK}[Script=Thai, Ligatures=TeX, WordSpace={1,1.2,0.8}]%
+      \setmonofont{TH Sarabun PSK}[Script=Thai, WordSpace={1,1.0,0.6}]%
     }{%
       \ClassError{bsru-thesis}{Required font "TH SarabunPSK" (or "TH Sarabun PSK") is not installed}{%
         Install the genuine TH SarabunPSK font files before compiling. Do not substitute TH Sarabun New.%
@@ -146,10 +148,12 @@
 }
 
 % Thai line-breaking rules for XeTeX
+% Zero intra-word stretch prevents Thai words from splitting apart;
+% justification uses real inter-word space stretch (WordSpace above).
 \XeTeXlinebreaklocale "th"
-\XeTeXlinebreakskip = 0pt plus 0.05pt
-\tolerance=1500
-\emergencystretch=2.5em
+\XeTeXlinebreakskip = 0pt
+\tolerance=800
+\emergencystretch=1.5em
 
 % Uniform TH SarabunPSK statistical symbol helpers
 \newcommand{\xbar}{\ensuremath{\overline{\text{\textit{X}}}}}
@@ -633,7 +637,7 @@
   \par\vspace{10bp}%
   {\centering\fontsize{16bp}{21bp}\selectfont\bfseries \bsru@abstractthname\par}%
   \vspace{8bp}%
-  \fontsize{16bp}{21bp}\selectfont\sloppy
+  \fontsize{16bp}{21bp}\selectfont
 }{%
   \par\vspace{10bp}%
   \hspace*{\parindent}\textbf{คำสำคัญ :} \bsru@kw@th\par
@@ -648,7 +652,6 @@
   \begingroup
   \XeTeXlinebreaklocale "en"%
   \XeTeXlinebreakskip=0pt\relax
-  \sloppy
   \noindent{\fontsize{16bp}{21bp}\selectfont
   \begin{tabular}{@{}p{108bp}@{}>{\raggedright\arraybackslash}p{\linewidth-108bp}@{}}
     \ifbsruproposal\else\textbf{Title} & \textbf{\bsru@title@en} \\\fi
